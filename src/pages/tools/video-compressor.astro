@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolHub from '../../components/ToolHub.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Local Browser Video Compressor — FrameExtract",
+  "operatingSystem": "All (Web Browser - Chrome, Safari, Edge, Firefox)",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Compress and shrink MP4 and MOV videos by up to 80% locally in your browser. Powered by H.264 Constant Rate Factor (CRF) WebAssembly with zero server uploads.",
+  "featureList": [
+    "H.264 Constant Rate Factor (CRF 18–32) compression",
+    "Resolution downscaling presets (1080p, 720p, 480p)",
+    "Audio bitrate optimization (128kbps AAC)",
+    "Zero cloud uploads, 100% private in-browser compression",
+    "No watermarks or subscription fees; practical limits vary by device"
+  ]
+};
+
+const faqs = [
+  {
+    question: "What is Constant Rate Factor (CRF) in video compression?",
+    answer: "CRF (Constant Rate Factor) is an intelligent rate control mode in x264/FFmpeg that allocates bitrate dynamically based on visual complexity. High-motion scenes receive more bits while static backgrounds use fewer bits, achieving maximum compression efficiency with no visible quality degradation."
+  },
+  {
+    question: "How much can I reduce my video file size?",
+    answer: "Depending on your selected CRF and resolution preset, you can reduce video file sizes by 50% to 80%. A standard CRF of 23 produces near-visually lossless video at approximately 40-50% the original file size."
+  },
+  {
+    question: "Is it safe to compress confidential corporate or medical videos?",
+    answer: "Yes, 100%. Traditional cloud video compressors upload your entire video file to external servers where it may be cached or logged. FrameExtract compresses the video entirely inside your local browser sandbox via WebAssembly. 0 bytes ever leave your device."
+  },
+  {
+    question: "Can I compress videos on mobile devices or tablets?",
+    answer: "Yes. FrameExtract runs on modern versions of Chrome, Safari, and Edge on iOS, Android, macOS, Windows, and Linux."
+  }
+];
+---
+
+<Layout
+  title="Local Browser Video Compressor: Shrink MP4 Size via H.264 CRF With Zero Uploads"
+  description="Shrink MP4 & MOV video file sizes by up to 80% locally in your browser using H.264 CRF WebAssembly. 100% private with zero cloud uploads and no watermarks."
+  keywords="compress video online, shrink mp4 file size, video compressor without upload, local browser video compressor, h264 crf compressor, private video compression"
+  schemas={[toolSchema]}
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Tools", url: "/tools/" },
+        { name: "Video Compressor", url: "/tools/video-compressor/" }
+      ]} />
+
+      <!-- Header -->
+      <div class="max-w-[900px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#ff0080]/10 border border-[#ff0080]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#eb367f] dark:text-[#ff0080] mb-3">
+          On-Demand WASM Tier 2 • H.264 CRF Engine
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Local Browser Video Compressor — Shrink MP4 Size via H.264 CRF
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Reduce video file sizes by up to 80% without visible quality degradation. Engineered on local WebAssembly H.264 encoding with 0 bytes uploaded to third-party servers.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="FrameExtract reduces video file sizes by up to 80% using in-browser WebAssembly H.264 CRF compression with zero cloud uploads or queue delays. Users can adjust CRF quality and resolution presets locally, ensuring confidential recordings and oversized video files are compressed without risking data exposure on remote servers."
+        secondaryHook="Ideal for shrinking videos for Discord, email attachments, Slack, or website backgrounds without paying monthly subscriptions or dealing with watermark overlays."
+        badge="Key Fact: In-Browser H.264 CRF"
+        metrics={[
+          { label: "File Size Reduction", value: "Up to 80%", detail: "Smart Variable Bitrate" },
+          { label: "Encoding Engine", value: "x264 WASM", detail: "Sandboxed Web Worker" },
+          { label: "Cloud Upload", value: "0 KB / Zero", detail: "100% In-Browser Memory" },
+          { label: "Watermarks", value: "None ($0 Free)", detail: "Unrestricted Exports" }
+        ]}
+      />
+
+      <!-- Tool Live Mount -->
+      <div class="my-8">
+        <ToolHub
+          initialTool="compressor"
+          title="Local Video Compression Engine"
+          subtitle="Choose your target quality or resolution preset to compress your video locally with zero server queues."
+        />
+      </div>
+
+      <!-- Educational Content -->
+      <article class="prose prose-neutral dark:prose-invert max-w-none my-12 border-t border-[#ebebeb] dark:border-[#262626] pt-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🗜️</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Constant Rate Factor (CRF)</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Instead of forcing a blunt constant bitrate that bloats static scenes and starves complex scenes, CRF maintains consistent perceptual visual quality throughout the entire video.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🔒</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Zero Data Exposure</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Cloud compressors store videos on remote cloud buckets to process them. FrameExtract runs inside your browser sandbox, eliminating data leakage risks completely.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">⏱️</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">No Cloud Queue Wait Times</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Skip waiting in line behind thousands of other users on shared servers. Compression starts instantaneously the moment you click start.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <FaqSectionCustom
+        title="Video Compression FAQ"
+        subtitle="Learn about CRF presets, resolution scaling, and privacy-preserving local video compression."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

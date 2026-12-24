@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolHub from '../../components/ToolHub.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Two-Pass Palette Video to GIF Maker — FrameExtract",
+  "operatingSystem": "All (Web Browser - Chrome, Safari, Edge, Firefox)",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Convert video to high-quality animated GIF in your browser using two-pass palettegen FFmpeg WebAssembly. Crisp colors, zero dithering banding, and 0 bytes uploaded.",
+  "featureList": [
+    "Two-pass palettegen algorithm for optimal 256-color quantization",
+    "Custom framerate (10 to 30 FPS) and resolution scaling",
+    "On-demand FFmpeg WebAssembly (WASM) browser execution",
+    "Free GIF export without watermarks; practical limits vary by device",
+    "Client-side processing with complete data privacy"
+  ]
+};
+
+const faqs = [
+  {
+    question: "What makes two-pass palette GIF generation superior to standard converters?",
+    answer: "Standard GIF converters use a generic color palette, resulting in heavy dithering noise, grain, and color banding. FrameExtract's two-pass algorithm first scans the entire video to build a mathematically optimal 256-color palette specific to your footage, then renders the animated GIF using Floyd-Steinberg dithering for smooth, vibrant graphics."
+  },
+  {
+    question: "Does this require installing software or FFmpeg on my computer?",
+    answer: "No. FrameExtract lazy-loads a sandboxed FFmpeg WebAssembly binary directly inside your browser worker when you trigger GIF generation. Everything runs locally on your machine with no CLI commands or software installations required."
+  },
+  {
+    question: "Are there watermarks on free GIF exports?",
+    answer: "No. Unlike cloud GIF makers (like Kapwing or Giphy) that insert branding or restrict export resolution, FrameExtract is 100% free and open, producing unbranded, high-resolution GIFs."
+  },
+  {
+    question: "What video formats can be converted to GIF?",
+    answer: "FrameExtract accepts all major web and mobile formats including MP4, MOV (iPhone clips), WEBM, and MKV up to 4K resolution."
+  }
+];
+---
+
+<Layout
+  title="Two-Pass Palette Video to GIF Maker (100% Local Browser WASM)"
+  description="Convert MP4, MOV, and WEBM video to animated GIF with crisp two-pass palettegen quality. 100% local browser WebAssembly with zero uploads and no watermarks."
+  keywords="video to gif, high quality gif maker, convert mp4 to gif without watermark, two pass palette gif, local browser gif maker, ffmpeg wasm gif"
+  schemas={[toolSchema]}
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Tools", url: "/tools/" },
+        { name: "Video to GIF Converter", url: "/tools/video-to-gif-converter/" }
+      ]} />
+
+      <!-- Header -->
+      <div class="max-w-[900px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#ff0080]/10 border border-[#ff0080]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#eb367f] dark:text-[#ff0080] mb-3">
+          On-Demand WASM Tier 2 • High-Quality Palettegen
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Two-Pass Palette Video to GIF Maker — 100% Local Browser WASM
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Create crisp, high-framerate animated GIFs without color banding or grain. Built on FFmpeg WebAssembly two-pass color quantization with zero server uploads.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="FrameExtract generates crisp, high-framerate animated GIFs using on-demand FFmpeg WebAssembly with a two-pass palettegen algorithm executed entirely inside your browser. By generating a custom 256-color palette tailored to your specific video clip, it eliminates ugly dithering and color banding without watermarks or 200MB file size limits."
+        secondaryHook="All rendering occurs inside an isolated local Web Worker. You can adjust framerates from 10 to 30 FPS and scale dimensions with instant browser downloads."
+        badge="Key Fact: Two-Pass Palettegen WASM"
+        metrics={[
+          { label: "Color Palette", value: "Custom 256-Color", detail: "Optimized per Clip" },
+          { label: "Rendering Engine", value: "FFmpeg WASM", detail: "Sandboxed In-Browser" },
+          { label: "Watermark", value: "None ($0 Free)", detail: "No Branding or Paywalls" },
+          { label: "Cloud Upload", value: "0 KB / Zero", detail: "100% Client-Side Privacy" }
+        ]}
+      />
+
+      <!-- Tool Live Mount -->
+      <div class="my-8">
+        <ToolHub
+          initialTool="gif-maker"
+          title="Two-Pass Video to GIF Engine"
+          subtitle="Adjust framerate, width, and quality to compile an animated GIF with zero server uploads."
+        />
+      </div>
+
+      <!-- Educational Content -->
+      <article class="prose prose-neutral dark:prose-invert max-w-none my-12 border-t border-[#ebebeb] dark:border-[#262626] pt-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🎨</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Two-Pass Palette Generation</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Pass 1 analyzes all frames to map a statistically optimal 256-color palette. Pass 2 renders the GIF with dynamic error diffusion, removing banding in skies and gradients.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">⚡</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Lazy-Loaded WASM</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              The 20MB FFmpeg WASM core is only loaded when you explicitly click into the GIF tool, keeping page weight at zero overhead for frame extraction tasks.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🔒</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Zero Remote Processing</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Your source video and resulting GIF are compiled in volatile browser memory and never sent across the internet, protecting private footage.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <FaqSectionCustom
+        title="Video to GIF Converter FAQ"
+        subtitle="Learn about animated GIF optimization, palette generation, and WASM in-browser performance."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

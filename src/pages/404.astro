@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="404 — Page Not Found | FrameExtract"
+  description="The requested page could not be found on FrameExtract."
+  noindex={true}
+>
+  <Header />
+
+  <main class="flex-1 flex items-center justify-center py-16 sm:py-24 hero-mesh-gradient">
+    <div class="mx-auto max-w-[640px] px-4 sm:px-6 text-center">
+      
+      <div class="font-mono text-7xl sm:text-8xl md:text-9xl font-bold tracking-tight text-gradient-preview mb-4">
+        404
+      </div>
+
+      <h1 class="font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.8px] text-[#171717] dark:text-white mb-3">
+        Frame Not Found.
+      </h1>
+
+      <p class="font-sans text-[15px] sm:text-[16px] text-[#4d4d4d] dark:text-[#a1a1a1] mb-8 max-w-[480px] mx-auto leading-[1.6]">
+        The page you are looking for has been moved, demuxed elsewhere, or never existed in the first place.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
+        <a
+          href="/"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto"
+        >
+          Return to Home
+        </a>
+        <a
+          href="/#tool-hub"
+          class="inline-flex h-11 items-center justify-center rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#141414] px-6 text-[14px] font-medium text-[#171717] dark:text-white shadow-sm hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] w-full sm:w-auto"
+        >
+          Open Video Tools
+        </a>
+      </div>
+
+      <!-- Quick Tool Links -->
+      <div class="rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-white/80 dark:bg-[#121212]/80 backdrop-blur-md p-4 sm:p-5 text-left shadow-stack-1">
+        <div class="font-mono text-[11px] uppercase text-[#888888] dark:text-[#737373] tracking-wider mb-3 text-center sm:text-left">
+          Popular Client-Side Utilities
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[13px]">
+          <a href="/#tool-hub" class="flex items-center gap-1.5 p-2 rounded-lg hover:bg-[#fafafa] dark:hover:bg-[#1a1a1a] text-[#171717] dark:text-white">
+            <span>📸</span> <span>Frame Extractor</span>
+          </a>
+          <a href="/#tool-hub" class="flex items-center gap-1.5 p-2 rounded-lg hover:bg-[#fafafa] dark:hover:bg-[#1a1a1a] text-[#171717] dark:text-white">
+            <span>🎵</span> <span>Audio Ripper</span>
+          </a>
+          <a href="/#tool-hub" class="flex items-center gap-1.5 p-2 rounded-lg hover:bg-[#fafafa] dark:hover:bg-[#1a1a1a] text-[#171717] dark:text-white">
+            <span>✂️</span> <span>Lossless Trim</span>
+          </a>
+          <a href="/#tool-hub" class="flex items-center gap-1.5 p-2 rounded-lg hover:bg-[#fafafa] dark:hover:bg-[#1a1a1a] text-[#171717] dark:text-white">
+            <span>🎞️</span> <span>Video to GIF</span>
+          </a>
+          <a href="/#tool-hub" class="flex items-center gap-1.5 p-2 rounded-lg hover:bg-[#fafafa] dark:hover:bg-[#1a1a1a] text-[#171717] dark:text-white">
+            <span>🗜️</span> <span>Compressor</span>
+          </a>
+          <a href="/#tool-hub" class="flex items-center gap-1.5 p-2 rounded-lg hover:bg-[#fafafa] dark:hover:bg-[#1a1a1a] text-[#171717] dark:text-white">
+            <span>💬</span> <span>Subtitles</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

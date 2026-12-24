@@ -1,0 +1,126 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const faqs = [
+  {
+    question: "Can I extract 60 FPS or 120 FPS high-speed video for sports analysis?",
+    answer: "Yes. FrameExtract's WebCodecs engine decodes high-framerate 60 FPS, 120 FPS, and 240 FPS slow-motion footage natively on your GPU. You can extract every sequential frame without frame dropping, allowing you to examine golf swings, tennis serves, sprinting mechanics, and baseball pitches at millisecond intervals."
+  },
+  {
+    question: "How do animators and illustrators use FrameExtract for rotoscoping?",
+    answer: "Animators extract video sequences at 12 FPS or 24 FPS into uncompressed PNG sequences inside a single ZIP file. These cleanly numbered image sequences can be imported directly into Procreate Dreams, Toon Boom, Blender Grease Pencil, or Photoshop for tracing and keyframe breakdown."
+  },
+  {
+    question: "Is there a frame-by-frame viewer with keyboard or button stepping?",
+    answer: "Yes. FrameExtract includes interactive ◀ -1 Frame and +1 Frame ▶ buttons that step exactly 1 frame (e.g. 1/30s or 1/60s) forward and backward, paired with a sub-millisecond timeline slider."
+  }
+];
+---
+
+<Layout
+  title="Sports Biomechanics & Animation Frame-by-Frame Analyzer | FrameExtract"
+  description="Scrub a supported recording and export selected stills for motion analysis. Stepping accuracy and speed can vary with the video and browser."
+  keywords="frame by frame video analyzer, golf swing frame extractor, tennis serve biomechanics, animation frame by frame viewer, sports motion analysis online, 60fps frame extractor"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Use Cases", url: "/use-cases/" },
+        { name: "Sports & Animation Analysis", url: "/use-cases/sports-biomechanics-and-animation-frame-by-frame-analyzer/" }
+      ]} />
+
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Athletics &amp; Motion Analysis
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Sports Biomechanics &amp; Animation Frame-by-Frame Analyzer
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Break down athletic swings, sprints, and animated motions frame by frame. Hardware-accelerated sub-millisecond stepping with instant batch ZIP export.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="FrameExtract provides precision frame-by-frame scrubbing and 60/120 FPS batch sequence extraction for golf swing analysis, tennis strokes, athletics biomechanics, and animation breakdown. Coaches and animators can step through high-speed footage millisecond by millisecond to inspect body posture, contact points, and key poses with zero software installation or subscription fees."
+        secondaryHook="Scrub a supported recording and export selected stills for motion analysis. Stepping accuracy and speed can vary with the video and browser."
+        badge="Key Fact: Biomechanics & Motion Analysis"
+        metrics={[
+          { label: "Stepping Precision", value: "-1 / +1 Frame", detail: "Exact 1/60s Increments" },
+          { label: "High-Speed Video", value: "60 / 120 / 240 FPS", detail: "Slow-Mo Supported" },
+          { label: "Batch Export", value: "Numbered ZIP", detail: "frame_000001.png" },
+          { label: "Cost", value: "$0 Free", detail: "No Subscriptions" }
+        ]}
+      />
+
+      <!-- Coaching & Animator Presets -->
+      <div class="my-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">⛳</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Golf Swing Mechanics</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed mb-4">
+            Isolate the 8 key swing checkpoints: Address, Takeaway, Top of Backswing, Transition, Impact, Extension, and Finish. Single-click capture saves each checkpoint as uncompressed PNG.
+          </p>
+          <div class="rounded bg-[#fafafa] dark:bg-[#181818] p-2.5 font-mono text-[11px] text-[#0070f3] dark:text-[#3291ff]">
+            Mode: -1/+1 Frame Stepping
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">🎾</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Tennis &amp; Athletics</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed mb-4">
+            For tennis serves, track &amp; field jumps, and weightlifting form. Extract at <strong>60 FPS</strong> to trace kinematic joint angles, hip rotations, and racquet contact points without motion blur.
+          </p>
+          <div class="rounded bg-[#fafafa] dark:bg-[#181818] p-2.5 font-mono text-[11px] text-[#0070f3] dark:text-[#3291ff]">
+            Mode: 60 FPS • Lossless PNG
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">🎨</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Animation &amp; Rotoscoping</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed mb-4">
+            Extract live-action reference footage at <strong>12 FPS (On Twos)</strong> or <strong>24 FPS (On Ones)</strong> to study natural human weight distribution, arcs, and anticipation for character animation.
+          </p>
+          <div class="rounded bg-[#fafafa] dark:bg-[#181818] p-2.5 font-mono text-[11px] text-[#0070f3] dark:text-[#3291ff]">
+            Mode: 24 FPS • Sequential ZIP
+          </div>
+        </div>
+      </div>
+
+      <div class="my-12 text-center rounded-2xl border border-[#0070f3]/30 bg-gradient-to-b from-[#0070f3]/5 to-transparent p-8 sm:p-12">
+        <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-white mb-3">
+          Analyze your motion frame by frame
+        </h3>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#666666] dark:text-[#a1a1a1] max-w-[600px] mx-auto mb-6">
+          100% free with interactive hardware stepping and zero uploads.
+        </p>
+        <a
+          href="/tools/video-to-png-lossless-extractor/"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95 transition-all"
+        >
+          Launch Frame-by-Frame Analyzer →
+        </a>
+      </div>
+
+      <FaqSectionCustom
+        title="Sports Biomechanics & Animation FAQ"
+        subtitle="Addressing frequent inquiries about slow-motion extraction, keyframe stepping, and athletic coaching workflows."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

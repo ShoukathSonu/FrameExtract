@@ -1,0 +1,104 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const faqs = [
+  {
+    question: "Can I extract license plates from dashcam video after turning off Wi-Fi?",
+    answer: "Video processing is local, but offline use is not guaranteed. The site and some tools may need to load scripts or other assets over the network."
+  },
+  {
+    question: "How do I isolate the single sharpest frame where a license plate is readable?",
+    answer: "Vehicles in motion experience momentary shutter and sensor motion blur. Use FrameExtract's interactive scrubber to navigate near the vehicle, then use the ◀ -1 Frame and +1 Frame ▶ stepping buttons to inspect consecutive 1/30s or 1/60s frames until you find the exact still where headlight glare is minimal and the license plate alphanumeric digits are sharpest."
+  },
+  {
+    question: "Is FrameExtract compliant with legal evidence chain of custody and HIPAA?",
+    answer: "FrameExtract does not certify compliance or establish a chain of custody. Use an approved workflow for regulated footage or evidence and retain the unmodified original."
+  }
+];
+---
+
+<Layout
+  title="Private Dashcam & CCTV Frame Extractor (No Video Upload) | FrameExtract"
+  description="Capture still images from supported dashcam and CCTV clips in your browser without uploading the source video."
+  keywords="dashcam frame extractor, extract license plate from dashcam, cctv video to pictures, private offline video extractor, legal video frame extraction, insurance dashcam stills"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Use Cases", url: "/use-cases/" },
+        { name: "Private Dashcam & CCTV Stills", url: "/use-cases/private-dashcam-and-cctv-frame-extractor/" }
+      ]} />
+
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Local video processing
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Private Dashcam &amp; CCTV Frame Extractor
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Capture stills from supported dashcam and CCTV recordings. The source video is processed in your browser, not sent to a conversion server.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="Use the playback scrubber to find a moment in a supported dashcam or CCTV recording, then capture a PNG. FrameExtract does not upload your source video to a conversion server."
+        secondaryHook="For regulated footage or evidence, use your organization’s approved workflow and retain the original file."
+        badge="Local capture workflow"
+        metrics={[
+          { label: "Server Upload", value: "0 KB / Zero", detail: "No source video upload" },
+          { label: "Precision", value: "-1 / +1 Frame", detail: "Isolate Plate Numbers" },
+          { label: "Image Format", value: "Lossless PNG", detail: "Preserve Evidentiary Clarity" },
+          { label: "Browser support", value: "Codec-dependent", detail: "Check that your recording plays" }
+        ]}
+      />
+
+      <!-- Step-by-Step License Plate Extraction Guide -->
+      <div class="my-10 rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-8 shadow-sm">
+        <h2 class="font-sans text-xl sm:text-2xl font-semibold text-[#171717] dark:text-white mb-4">
+          How to Extract Crisp License Plate Stills from Motion Blur
+        </h2>
+        <ol class="space-y-4 text-[14px] sm:text-[15px] text-[#4d4d4d] dark:text-[#a1a1a1] list-decimal list-inside leading-relaxed">
+          <li><strong>Drop Dashcam Video:</strong> Load your front or rear dashcam file (MP4, MOV, TS, MKV). Files load immediately without upload lag.</li>
+          <li><strong>Check Playback:</strong> Not every dashcam or CCTV format can be decoded by your browser.</li>
+          <li><strong>Scrub to the Vehicle:</strong> Drag the timeline slider to the moment the target vehicle is closest to the camera lens.</li>
+          <li><strong>Step Frame-by-Frame:</strong> Click <em>◀ -1 Frame</em> or <em>+1 Frame ▶</em>. Rolling shutter distortion and motion blur vary between adjacent frames; stepping allows you to isolate the exact microsecond of maximum readability.</li>
+          <li><strong>Save a PNG:</strong> Click <em>"Capture This Frame"</em> to export a still. Keep your original recording separately.</li>
+        </ol>
+      </div>
+
+      <div class="my-12 text-center rounded-2xl border border-[#0070f3]/30 bg-gradient-to-b from-[#0070f3]/5 to-transparent p-8 sm:p-12">
+        <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-white mb-3">
+          Process your confidential video safely today
+        </h3>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#666666] dark:text-[#a1a1a1] max-w-[600px] mx-auto mb-6">
+          Free frame capture without uploading the source video.
+        </p>
+        <a
+          href="/tools/video-to-png-lossless-extractor/"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95 transition-all"
+        >
+          Launch Private Frame Extractor →
+        </a>
+      </div>
+
+      <FaqSectionCustom
+        title="Private & Evidentiary Extraction FAQ"
+        subtitle="Addressing frequent inquiries about local processing, browser compatibility, and preserving originals."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

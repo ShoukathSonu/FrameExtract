@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const faqs = [
+  {
+    question: "How do I import the extracted PNG sequence into Blender, After Effects, or DaVinci Resolve?",
+    answer: "FrameExtract packages images with standardized numerical padding (`frame_000001.png`, `frame_000002.png`, etc.). Unzip the archive, open your VFX software, choose Import Media, select the first frame (`frame_000001.png`), and check the 'Image Sequence' checkbox. The software will automatically link all frames into a single continuous video strip."
+  },
+  {
+    question: "Why do VFX artists prefer PNG image sequences over compressed MP4 files?",
+    answer: "Compressed video containers (like H.264 MP4) rely on temporal inter-frame compression (P-frames and B-frames), which makes scrubbing sluggish and introduces chroma subsampling (4:2:0) that blurs green screen edges. Lossless PNG image sequences store independent 24-bit RGB frames, ensuring razor-sharp matte lines for rotoscoping and zero playback lag during compositing."
+  },
+  {
+    question: "Can I extract 4K 60 FPS sequences without running out of disk or memory?",
+    answer: "Export numbered PNG images from a supported video for a VFX workflow. Shorter ranges can help keep large ZIP files manageable."
+  }
+];
+---
+
+<Layout
+  title="Batch Video to PNG Sequence for VFX, Blender & DaVinci Resolve | FrameExtract"
+  description="Convert MP4, MOV, and WEBM video to numbered PNG image sequences for Blender, DaVinci Resolve, and After Effects. Lossless 24-bit RGB with zero server uploads."
+  keywords="video to png sequence, mp4 to image sequence blender, davinci resolve image sequence, after effects png sequence, batch video to png vfx, lossless rotoscoping frames"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Use Cases", url: "/use-cases/" },
+        { name: "Batch PNG Sequence for VFX", url: "/use-cases/batch-video-to-png-sequence-for-vfx-and-rotoscoping/" }
+      ]} />
+
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          VFX &amp; Studio Compositing
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Batch Video to PNG Sequence for VFX, Rotoscoping, Blender &amp; DaVinci Resolve
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Export sequentially numbered, studio-grade PNG image sequences from MP4, MOV, and WEBM. 100% lossless 24-bit color depth ready for visual effects pipelines.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="Export numbered PNG images from a supported video for a VFX workflow. Shorter ranges can help keep large ZIP files manageable."
+        secondaryHook="Eliminates the temporal compression artifacts and chroma subsampling of H.264/HEVC containers, giving compositors clean edge mattes for green screen keying."
+        badge="Key Fact: Studio VFX Pipeline"
+        metrics={[
+          { label: "Color Matrix", value: "24-bit RGB/RGBA", detail: "TrueColor Lossless" },
+          { label: "File Naming", value: "frame_000001.png", detail: "Standard Padding" },
+          { label: "Compatibility", value: "Blender / DaVinci", detail: "Image Sequence Ready" },
+          { label: "Throughput", value: "Varies", detail: "Depends on the browser and file" }
+        ]}
+      />
+
+      <!-- Studio Import Workflows -->
+      <div class="my-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">🟠</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Blender Compositor</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed">
+            In Blender's Movie Clip Editor or Compositor: Add Image Node → Navigate to unzipped folder → Select all frames (`A`) → Add. Blender caches frames for fast tracking.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">🟣</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">DaVinci Resolve Fusion</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed">
+            In Media Pool: Preferences → General → Check "Show Individual Frames as a Sequence". Drag the PNG sequence directly into Fusion for planar tracking and rotoscoping.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">🔵</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Adobe After Effects</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed">
+            File → Import → File → Select `frame_000001.png` → Ensure "PNG Sequence" checkbox is enabled. After Effects compiles the sequence into a composition asset.
+          </p>
+        </div>
+      </div>
+
+      <div class="my-12 text-center rounded-2xl border border-[#0070f3]/30 bg-gradient-to-b from-[#0070f3]/5 to-transparent p-8 sm:p-12">
+        <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-white mb-3">
+          Convert video to an image sequence in seconds
+        </h3>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#666666] dark:text-[#a1a1a1] max-w-[600px] mx-auto mb-6">
+          100% free, bit-perfect uncompressed PNG sequences, and instant ZIP downloads.
+        </p>
+        <a
+          href="/tools/video-to-png-lossless-extractor/"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95 transition-all"
+        >
+          Launch PNG Sequence Extractor →
+        </a>
+      </div>
+
+      <FaqSectionCustom
+        title="VFX PNG Sequence FAQ"
+        subtitle="Addressing frequent inquiries about compositing, image sequence importing, and color space preservation."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

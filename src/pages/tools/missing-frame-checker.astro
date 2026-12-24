@@ -1,0 +1,136 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+
+const description = 'Find missing and duplicate frame numbers in PNG and JPG image sequences. Check a folder, loose images, or a ZIP in your browser and copy the frames to rerender.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Missing Frame Checker',
+  url: 'https://frameextract.com/tools/missing-frame-checker/',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web browser',
+  description,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+};
+---
+<Layout title="Missing Frame Checker for PNG & JPG Sequences | FrameExtract" description={description}
+  keywords="missing frame checker, image sequence checker, find missing frames, duplicate frame numbers, render frame gaps"
+  analytics={false} schemas={[schema]}>
+  <Header />
+  <main class="mx-auto w-full max-w-5xl px-4 pb-16 pt-24 sm:px-6 sm:pt-28">
+    <Breadcrumbs items={[
+      { name: 'Home', url: '/' },
+      { name: 'Tools', url: '/tools/' },
+      { name: 'Missing Frame Checker', url: '/tools/missing-frame-checker/' },
+    ]} />
+    <div class="mb-8 mt-5 max-w-3xl">
+      <span class="inline-block rounded-full border border-[#0070f3]/30 bg-[#0070f3]/10 px-3 py-1 text-xs font-semibold text-[#0757b6] dark:text-[#79b5ff]">Image sequence QA · No uploads</span>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Missing Frame Checker</h1>
+      <p class="mt-4 text-base leading-7 text-[#4d4d4d] dark:text-[#bbb] sm:text-lg">Find exactly which frames to rerender. Check numbered PNG and JPG filenames for gaps and duplicate frame numbers, then copy the missing ranges.</p>
+    </div>
+
+    <section id="frame-checker" class="space-y-5" aria-label="Missing frame checker">
+      <div id="fc-drop" class="rounded-2xl border border-dashed border-[#999] bg-[#fafafa] p-5 dark:border-[#555] dark:bg-[#161616] sm:p-8">
+        <h2 class="text-xl font-semibold">Drop image files or a ZIP</h2>
+        <p class="mt-2 text-sm leading-6 text-[#555] dark:text-[#bbb]">Or choose a folder, including its subfolders. Nothing you select is uploaded.</p>
+        <div class="mt-5 flex flex-col flex-wrap gap-2 sm:flex-row">
+          <button type="button" id="fc-choose-files" class="fc-button fc-primary">Choose files or ZIP</button>
+          <button type="button" id="fc-choose-folder" class="fc-button">Choose folder</button>
+          <button type="button" id="fc-demo" class="fc-button">Try an example</button>
+        </div>
+        <input id="fc-file" type="file" accept=".png,.jpg,.jpeg,.zip" multiple hidden aria-label="Choose PNG or JPG files or a ZIP" />
+        <input id="fc-folder" type="file" webkitdirectory multiple hidden aria-label="Choose an image sequence folder" />
+        <p id="fc-status" role="status" aria-live="polite" class="mt-4 min-h-5 text-sm text-[#555] dark:text-[#bbb]"></p>
+      </div>
+      <noscript><p class="rounded-xl border p-4">JavaScript is required to check filenames locally in your browser.</p></noscript>
+
+      <section id="fc-result" hidden class="space-y-5" aria-labelledby="fc-report-title">
+        <div class="rounded-2xl border border-[#ddd] bg-white p-5 dark:border-[#444] dark:bg-[#141414] sm:p-7">
+          <h2 id="fc-report-title" class="text-xl font-semibold">Sequence report</h2>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <label class="fc-label">Sequence<select id="fc-sequence" class="fc-input"></select></label>
+            <label class="fc-label">Expected start <span class="font-normal">(optional)</span>
+              <input id="fc-start" class="fc-input" type="number" inputmode="numeric" min="0" max="999999999" step="1" placeholder="First observed frame" />
+            </label>
+            <label class="fc-label">Expected end <span class="font-normal">(optional)</span>
+              <input id="fc-end" class="fc-input" type="number" inputmode="numeric" min="0" max="999999999" step="1" placeholder="Last observed frame" />
+            </label>
+          </div>
+          <p class="mt-2 text-sm leading-6 text-[#555] dark:text-[#bbb]">Include 0 if the sequence is zero-based. Fill in both bounds if you know them so the check can find missing frames at either end.</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button id="fc-update" type="button" class="fc-button">Update range</button>
+            <button id="fc-clear" type="button" class="fc-button">Clear</button>
+          </div>
+          <p id="fc-error" role="alert" class="mt-2 text-sm text-[#a32020] dark:text-[#ff9999]"></p>
+          <dl aria-live="polite" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="fc-stat"><dt>Present in range</dt><dd id="fc-present">0</dd></div>
+            <div class="fc-stat"><dt>Missing</dt><dd id="fc-missing">0</dd></div>
+            <div class="fc-stat"><dt>Duplicate numbers</dt><dd id="fc-duplicates">0</dd></div>
+          </dl>
+          <p id="fc-bounds" class="mt-3 text-sm text-[#555] dark:text-[#bbb]"></p>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <section class="rounded-2xl border border-[#ddd] p-5 dark:border-[#444] sm:p-7" aria-labelledby="fc-range-title">
+            <h3 id="fc-range-title" class="text-lg font-semibold">Missing ranges</h3>
+            <p id="fc-range-note" class="mt-2 text-sm text-[#555] dark:text-[#bbb]">No gaps in the selected range.</p>
+            <textarea id="fc-ranges" class="fc-input mt-3 min-h-24 font-mono" readonly aria-label="Missing ranges to rerender"></textarea>
+            <button id="fc-copy" type="button" class="fc-button fc-primary mt-3" disabled>Copy rerender ranges</button>
+            <p id="fc-copy-note" role="status" class="mt-2 text-sm text-[#555] dark:text-[#bbb]"></p>
+          </section>
+          <section class="rounded-2xl border border-[#ddd] p-5 dark:border-[#444] sm:p-7" aria-labelledby="fc-duplicate-title">
+            <h3 id="fc-duplicate-title" class="text-lg font-semibold">Duplicate frame numbers</h3>
+            <p id="fc-duplicate-note" class="mt-2 text-sm text-[#555] dark:text-[#bbb]">No duplicate frame numbers.</p>
+            <ul id="fc-duplicate-list" class="mt-3 list-inside list-disc space-y-2 break-words text-sm"></ul>
+          </section>
+        </div>
+        <section id="fc-preview" hidden class="rounded-2xl border border-[#ddd] p-5 dark:border-[#444] sm:p-7" aria-labelledby="fc-preview-title">
+          <h3 id="fc-preview-title" class="text-lg font-semibold">Image preview</h3>
+          <p class="mt-2 text-sm text-[#555] dark:text-[#bbb]">Up to six smaller local images. ZIP previews aren’t extracted.</p>
+          <div id="fc-thumbs" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+        </section>
+      </section>
+    </section>
+
+    <AiCitationHook badge="What the checker can tell you"
+      hook="Check PNG and JPG frame numbers for gaps and repeated indexes. Add expected start and end numbers to catch missing frames at the edges of the sequence."
+      metrics={[
+        { label: 'Inputs', value: 'PNG, JPG, ZIP', detail: 'Folders and loose files supported' },
+        { label: 'Output', value: 'Rerender ranges', detail: 'Copy missing frame numbers' },
+        { label: 'File handling', value: 'Local', detail: 'Nothing selected is uploaded' },
+      ]}
+    />
+    <section class="mt-10 max-w-3xl space-y-4" aria-labelledby="fc-how-title">
+      <h2 id="fc-how-title" class="text-2xl font-semibold">How the sequence check works</h2>
+      <p class="leading-7">For files such as <code>shot_0001.png</code> and <code>shot_0004.png</code>, the checker reports <code>0002-0003</code> as missing. It uses the last number in the filename, or the index before the timestamp in a FrameExtract export, and separates groups by folder and filename pattern. PNG and JPG files with the same group and frame number count as duplicate entries.</p>
+      <p class="leading-7">Without expected bounds, the check only looks between the first and last observed frames. It checks names, not image validity or whether two images have identical content.</p>
+      <p class="leading-7">Supports up to 65,000 filenames per scan. ZIPs are checked by reading up to 16 MiB of directory metadata without decompressing files. ZIP64 and split ZIPs aren’t supported; select the extracted folder instead.</p>
+      <p class="leading-7">Need the frames first? <a class="font-medium text-[#0757b6] underline dark:text-[#79b5ff]" href="/tools/video-to-png-lossless-extractor/">Extract video frames to PNG</a> and check the resulting ZIP here.</p>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+<script>
+  import '../../scripts/frame-checker-ui.js';
+</script>
+<style is:global>
+  #frame-checker [hidden] {display:none}
+  #frame-checker .fc-button {min-height:44px;border:1px solid #888;border-radius:.65rem;padding:.55rem 1rem;font-weight:600;color:inherit;text-align:center;cursor:pointer}
+  #frame-checker .fc-button:hover {background:#0070f310}
+  #frame-checker .fc-primary,#frame-checker .fc-primary:hover {background:#0863ca;color:#fff;border-color:#0863ca}
+  #frame-checker .fc-button:disabled {cursor:not-allowed;opacity:.55}
+  #frame-checker .fc-button:focus-visible,#frame-checker .fc-input:focus-visible {outline:3px solid #3291ff;outline-offset:2px}
+  #frame-checker .fc-label {font-size:.9rem;font-weight:600;min-width:0}
+  #frame-checker .fc-input {box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:44px;border:1px solid #888;border-radius:.5rem;padding:.55rem .65rem;margin-top:.35rem;background:transparent;color:inherit;font-weight:400}
+  #frame-checker select {overflow:hidden;text-overflow:ellipsis}
+  .dark #frame-checker select option {background:#1c1c1c;color:#eee}
+  #frame-checker .fc-stat {border:1px solid #8886;border-radius:.75rem;padding:.7rem .85rem}
+  #frame-checker .fc-stat dt {font-size:.85rem}
+  #frame-checker .fc-stat dd {font-size:1.5rem;line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums}
+  #frame-checker .fc-thumbnail {min-width:0;overflow:hidden;border:1px solid #8886;border-radius:.55rem}
+  #frame-checker .fc-thumbnail img {width:100%;aspect-ratio:4/3;object-fit:contain;background:#8882}
+  #frame-checker .fc-thumbnail figcaption {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.35rem .5rem;font-size:.75rem}
+</style>

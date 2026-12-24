@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="500 — Runtime Error | FrameExtract"
+  description="An unexpected client-side runtime error occurred."
+  noindex={true}
+>
+  <Header />
+
+  <main class="flex-1 flex items-center justify-center py-16 sm:py-24 hero-mesh-gradient">
+    <div class="mx-auto max-w-[640px] px-4 sm:px-6 text-center">
+      
+      <div class="font-mono text-7xl sm:text-8xl md:text-9xl font-bold tracking-tight text-gradient-ship mb-4">
+        500
+      </div>
+
+      <h1 class="font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.8px] text-[#171717] dark:text-white mb-3">
+        Pipeline Interrupted.
+      </h1>
+
+      <p class="font-sans text-[15px] sm:text-[16px] text-[#4d4d4d] dark:text-[#a1a1a1] mb-8 max-w-[500px] mx-auto leading-[1.6]">
+        A local GPU decoder exception or memory allocation stall was encountered. Because FrameExtract runs 100% in your browser, refreshing resets the Web Worker sandbox.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
+        <button
+          type="button"
+          onclick="window.location.reload()"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm transition-transform hover:scale-105 active:scale-95 w-full sm:w-auto"
+        >
+          Reload Pipeline
+        </button>
+        <a
+          href="/"
+          class="inline-flex h-11 items-center justify-center rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#141414] px-6 text-[14px] font-medium text-[#171717] dark:text-white shadow-sm hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] w-full sm:w-auto"
+        >
+          Return to Dashboard
+        </a>
+      </div>
+
+      <!-- Recovery Tips -->
+      <div class="rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-white/80 dark:bg-[#121212]/80 backdrop-blur-md p-5 text-left shadow-stack-1 space-y-2 text-[13px] text-[#4d4d4d] dark:text-[#a1a1a1]">
+        <div class="font-mono text-[11px] uppercase text-[#888888] dark:text-[#737373] tracking-wider mb-2">
+          Troubleshooting Tips
+        </div>
+        <div class="flex items-start gap-2">
+          <span>•</span>
+          <span>Check if your browser supports hardware WebCodecs decoding (Chrome 94+, Edge 94+, Safari 16.4+).</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span>•</span>
+          <span>Ensure you have adequate disk space for large OPFS ZIP streaming exports.</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span>•</span>
+          <span>If problems persist, report the video format to <a href="/contact/" class="text-[#0070f3] dark:text-[#00dfd8] underline">our team</a>.</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

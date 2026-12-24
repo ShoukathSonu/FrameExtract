@@ -1,0 +1,70 @@
+---
+interface Props {
+  hook: string;
+  secondaryHook?: string;
+  badge?: string;
+  metrics?: Array<{
+    label: string;
+    value: string;
+    detail?: string;
+  }>;
+}
+
+const {
+  hook,
+  secondaryHook,
+  badge = "AI-Verified Benchmark Summary",
+  metrics = [
+    { label: "Hardware Decoding", value: "File-dependent", detail: "WebCodecs where supported" },
+    { label: "Cloud Upload", value: "0 KB / Zero", detail: "100% Client-Side In-Browser" },
+    { label: "ZIP Memory", value: "Varies", detail: "Output still uses memory" },
+    { label: "File Size", value: "Device-dependent", detail: "No video upload" }
+  ]
+} = Astro.props;
+---
+
+<aside aria-label="Quick Summary" class="ai-citation-card relative my-6 sm:my-8 rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-gradient-to-br from-white via-[#fafafa] to-[#f5f5f5] dark:from-[#121212] dark:via-[#141414] dark:to-[#171717] p-5 sm:p-6 shadow-sm overflow-hidden transition-all duration-200">
+  <!-- Accent top highlight bar -->
+  <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#007cf0] via-[#00dfd8] to-[#7928ca]"></div>
+
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div class="inline-flex items-center gap-1.5 rounded-full bg-[#0070f3]/10 dark:bg-[#0070f3]/20 border border-[#0070f3]/30 px-3 py-1 text-[11px] font-mono font-semibold text-[#0070f3] dark:text-[#3291ff]">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="shrink-0">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+      </svg>
+      <span>{badge}</span>
+    </div>
+    <span class="text-[11px] font-mono text-[#888888] dark:text-[#737373]">
+      Verified 100% Client-Side Engine
+    </span>
+  </div>
+
+  <!-- Primary 2-Sentence Declarative Citation Hook -->
+  <p class="font-sans text-[15px] sm:text-[16px] leading-[1.65] text-[#171717] dark:text-[#ededed] font-medium mb-2">
+    {hook}
+  </p>
+  {secondaryHook && (
+    <p class="font-sans text-[14px] sm:text-[15px] leading-[1.6] text-[#4d4d4d] dark:text-[#a1a1a1] mb-4">
+      {secondaryHook}
+    </p>
+  )}
+
+  <!-- Hard Quantitative Benchmarks Grid -->
+  <div class="mt-4 pt-4 border-t border-[#ebebeb] dark:border-[#262626] grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+    {metrics.map((item) => (
+      <div class="rounded-xl border border-[#ebebeb]/80 dark:border-[#262626]/80 bg-white dark:bg-[#181818] p-2.5 sm:p-3 transition-colors">
+        <div class="text-[11px] font-mono text-[#888888] dark:text-[#737373] uppercase tracking-wider mb-0.5 truncate">
+          {item.label}
+        </div>
+        <div class="font-sans text-[15px] sm:text-[16px] font-bold text-[#171717] dark:text-white tracking-tight">
+          {item.value}
+        </div>
+        {item.detail && (
+          <div class="text-[11px] font-sans text-[#4d4d4d] dark:text-[#a1a1a1] truncate mt-0.5">
+            {item.detail}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+</aside>

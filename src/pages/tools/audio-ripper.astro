@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolHub from '../../components/ToolHub.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Client-Side Video Audio Ripper — FrameExtract",
+  "operatingSystem": "All (Web Browser - Chrome, Safari, Edge, Firefox)",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Extract raw audio tracks from MP4, MOV, WEBM, and MKV videos locally in your browser. Zero server upload, zero transcoding latency, and 100% private.",
+  "featureList": [
+    "Instant client-side MP4/MOV/WEBM container demuxing",
+    "Lossless original audio extraction (AAC, Opus, MP3)",
+    "Convert audio to uncompressed WAV",
+    "Zero cloud uploads or bandwidth consumption",
+    "Local audio extraction for compatible files"
+  ]
+};
+
+const faqs = [
+  {
+    question: "Does extracting audio re-encode or compress the sound quality?",
+    answer: "No. FrameExtract uses native mp4box.js container demuxing to rip the exact raw bitstream (such as 320kbps AAC, Opus, or PCM audio) directly out of the video container without transcoding, ensuring 100% bit-for-bit lossless fidelity."
+  },
+  {
+    question: "Can I extract audio from private meetings, voice memos, or legal recordings?",
+    answer: "The audio extraction runs in your browser without uploading the original file. The site and optional tool assets may still load over the network."
+  },
+  {
+    question: "What output audio formats are supported?",
+    answer: "You can extract the original native audio stream (AAC for MP4/MOV, Opus/Vorbis for WEBM) or transcode to standard uncompressed WAV or MP3 files for maximum player compatibility."
+  },
+  {
+    question: "Is there a limit on video duration or file size?",
+    answer: "There is no source-video upload cap, but supported formats and practical limits depend on your device, browser and available memory."
+  }
+];
+---
+
+<Layout
+  title="Client-Side Video Audio Ripper: Extract Audio from MP4/MOV/MKV Locally"
+  description="Rip original audio from MP4, MOV, WEBM, and MKV videos directly in your browser. 100% client-side container demuxing with zero server uploads and zero quality loss."
+  keywords="extract audio from video, mp4 to mp3, video audio ripper, rip audio from video online, private audio extractor, lossless audio ripper"
+  schemas={[toolSchema]}
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Tools", url: "/tools/" },
+        { name: "Client-Side Video Audio Ripper", url: "/tools/audio-ripper/" }
+      ]} />
+
+      <!-- Header -->
+      <div class="max-w-[900px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Native Demuxer Tier 1 • 0KB WASM
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Client-Side Video Audio Ripper — Extract Audio Locally
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Extract pristine audio from MP4, MOV, and MKV video files instantly. Powered by local container demuxing with zero server uploads and zero quality loss.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="FrameExtract rips original audio streams from MP4, MOV, WEBM, and MKV video containers directly in your browser using pure client-side demuxing with zero server re-encoding or cloud latency. The extracted audio track (AAC, MP3, WAV, or Opus) downloads in seconds with 0 bytes transmitted over the internet, guaranteeing complete data privacy."
+        secondaryHook="Extract supported audio tracks in your browser. Conversion and export time depend on the input and device."
+        badge="Key Fact: Local Container Demuxing"
+        metrics={[
+          { label: "Extraction Speed", value: "< 3 Seconds", detail: "Instant Container Demux" },
+          { label: "Server Upload", value: "0 KB / Zero", detail: "100% In-Browser Isolation" },
+          { label: "Quality Loss", value: "0% Lossless", detail: "Direct Stream Copy" },
+          { label: "File Size Cap", value: "Device-dependent", detail: "No source-video upload" }
+        ]}
+      />
+
+      <!-- Tool Live Mount -->
+      <div class="my-8">
+        <ToolHub
+          initialTool="audio-extract"
+          title="Client-Side Audio Extraction Engine"
+          subtitle="Select your preferred output format (AAC, MP3, WAV) and rip audio instantly with 0 bytes uploaded."
+        />
+      </div>
+
+      <!-- Educational Content -->
+      <article class="prose prose-neutral dark:prose-invert max-w-none my-12 border-t border-[#ebebeb] dark:border-[#262626] pt-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">⚡</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Instant Container Slicing</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Traditional cloud converters upload the video, decode every frame, and re-encode audio. FrameExtract bypasses the video track completely, copying audio sample buffers directly.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🎵</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Original Bitrate Preservation</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Maintains the original audio stream's exact sampling frequency (44.1kHz / 48kHz) and channel layout (Stereo, 5.1 Surround, or Ambisonic) without resampling jitter.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🔒</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">NDA & Legal Confidentiality</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Ideal for sensitive depositions, medical interviews, and confidential voice recordings. Your audio never touches third-party cloud infrastructure.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <FaqSectionCustom
+        title="Audio Extraction FAQ"
+        subtitle="Answers to common questions regarding audio formats, extraction speeds, and client privacy."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

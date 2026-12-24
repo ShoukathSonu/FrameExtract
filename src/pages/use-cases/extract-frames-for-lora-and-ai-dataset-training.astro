@@ -1,0 +1,133 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const faqs = [
+  {
+    question: "Why is 1 FPS to 5 FPS optimal for LoRA and Diffusion dataset training?",
+    answer: "A lower rate can reduce near-duplicate images. The right setting depends on camera movement and subject changes; review the output instead of assuming a fixed rate removes duplicates."
+  },
+  {
+    question: "Why should I extract in Lossless PNG instead of JPEG for AI training?",
+    answer: "PNG does not add lossy compression to the rendered frame. JPEG can make a dataset smaller if its compression is acceptable for your workflow."
+  },
+  {
+    question: "Are extracted frames named in order for dataset captioning tools?",
+    answer: "Yes. Exported names include a sequence number and timestamp, so you can sort them in capture order."
+  },
+  {
+    question: "Can I extract thousands of images from a 4K drone or studio video?",
+    answer: "The ZIP remains in browser memory, so practical limits vary. Start with a lower sampling rate or several short ranges rather than one very large archive."
+  }
+];
+---
+
+<Layout
+  title="Extract Frames for AI Dataset & LoRA Training (Flux, SD, YOLO, NeRF) | FrameExtract"
+  description="Sample video frames for image datasets with a 1 FPS PNG preset. Export a ZIP of numbered images without uploading your video."
+  keywords="extract frames for lora training, video to ai dataset, flux lora dataset images, yolo computer vision frame extractor, gaussian splatting video frames, stable diffusion training images"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Use Cases", url: "/use-cases/" },
+        { name: "AI & LoRA Dataset Extraction", url: "/use-cases/extract-frames-for-lora-and-ai-dataset-training/" }
+      ]} />
+
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#7928ca]/10 border border-[#7928ca]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#7928ca] dark:text-[#d8ccf1] mb-3">
+          AI &amp; Machine Learning Workflow
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Extract Video Frames for AI Dataset &amp; LoRA Training (Flux, SD, YOLO, NeRF)
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          High-throughput client-side frame extraction designed for AI practitioners, computer vision engineers, and 3D Gaussian Splatting artists.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="Sample stills from supported videos in your browser and export numbered PNG or JPEG files. A lower sampling rate can reduce near-duplicates, but review the images for blur, repetition, and dataset coverage."
+        secondaryHook="FrameExtract does not upload your source video. Browser playback support and memory affect the files and batch sizes you can export."
+        badge="Key Fact: AI & Machine Learning Pipeline"
+        metrics={[
+          { label: "Recommended Rate", value: "1 – 5 FPS", detail: "Deduplicated Variety" },
+          { label: "Image Format", value: "Lossless PNG", detail: "Zero DCT Artifacts" },
+          { label: "File Naming", value: "frame_000001", detail: "Dataset Ready" },
+          { label: "Data Privacy", value: "100% Local", detail: "0 KB Server Uploads" }
+        ]}
+      />
+
+      <!-- Preset Guide Grid -->
+      <div class="my-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">🧠</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Flux &amp; SD LoRA Training</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed mb-4">
+            Target 30 to 80 diverse images. Set extraction to <strong>1 FPS</strong> or <strong>Time Interval: Every 2.0s</strong> in <strong>Lossless PNG</strong> to capture expressions without duplicate pose bias.
+          </p>
+          <div class="rounded bg-[#fafafa] dark:bg-[#181818] p-2.5 font-mono text-[11px] text-[#0070f3] dark:text-[#3291ff]">
+            Preset: 1 FPS • PNG Lossless
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">👁️</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">YOLO Computer Vision</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed mb-4">
+            For autonomous robotics, drone tracking, and surveillance datasets. Set extraction to <strong>2 FPS to 5 FPS</strong> in <strong>JPEG (90% Quality)</strong> for lightweight label studio imports.
+          </p>
+          <div class="rounded bg-[#fafafa] dark:bg-[#181818] p-2.5 font-mono text-[11px] text-[#0070f3] dark:text-[#3291ff]">
+            Preset: 5 FPS • JPEG 90%
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="text-2xl mb-3">🧊</div>
+          <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">NeRF &amp; 3D Gaussian Splatting</h3>
+          <p class="text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed mb-4">
+            Requires dense camera point cloud overlap. Extract at <strong>5 FPS to 10 FPS</strong> in <strong>4K PNG</strong>. COLMAP and nerfstudio require uncompressed stills for sub-pixel ray alignment.
+          </p>
+          <div class="rounded bg-[#fafafa] dark:bg-[#181818] p-2.5 font-mono text-[11px] text-[#0070f3] dark:text-[#3291ff]">
+            Preset: 5 FPS • 4K Native PNG
+          </div>
+        </div>
+      </div>
+
+      <div class="my-12 text-center rounded-2xl border border-[#0070f3]/30 bg-gradient-to-b from-[#0070f3]/5 to-transparent p-8 sm:p-12">
+        <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-white mb-3">
+          Build your AI training dataset now
+        </h3>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#666666] dark:text-[#a1a1a1] max-w-[600px] mx-auto mb-6">
+          Use the 1 FPS preset to export numbered PNG files to a ZIP.
+        </p>
+        <a
+          href="/tools/video-to-png-lossless-extractor/?preset=1fps#frame-extractor"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95 transition-all"
+        >
+          Launch Extractor with 1 FPS Preset →
+        </a>
+        <p class="mt-4 text-sm text-[#555] dark:text-[#bbb]">
+          Already exported a dataset? <a href="/tools/missing-frame-checker/" class="font-medium text-[#0757b6] underline dark:text-[#79b5ff]">Check for missing and duplicate frame numbers</a>.
+        </p>
+      </div>
+
+      <FaqSectionCustom
+        title="AI Dataset Extraction FAQ"
+        subtitle="Addressing frequent inquiries about dataset preparation, image resolutions, and LoRA training."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

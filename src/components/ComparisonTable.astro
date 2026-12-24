@@ -1,0 +1,68 @@
+---
+export interface ComparisonRow {
+  feature: string;
+  frameExtract: string;
+  competitor: string;
+  isAdvantage?: boolean;
+  category?: string;
+}
+
+interface Props {
+  competitorName: string;
+  competitorSubtitle?: string;
+  rows: ComparisonRow[];
+}
+
+const { competitorName, competitorSubtitle = "Cloud-Based / Traditional Tool", rows } = Astro.props;
+---
+
+<div class="my-8 overflow-hidden rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-sm">
+  <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#161616] flex items-center justify-between">
+    <h3 class="font-sans text-lg sm:text-xl font-semibold text-[#171717] dark:text-white">
+      FrameExtract vs. {competitorName}
+    </h3>
+    <span class="text-[11px] font-mono text-[#0070f3] dark:text-[#3291ff] font-medium">Feature Benchmark</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse min-w-[620px]">
+      <thead>
+        <tr class="border-b border-[#ebebeb] dark:border-[#262626] text-[12px] sm:text-[13px] font-mono uppercase tracking-wider text-[#888888] dark:text-[#737373]">
+          <th class="py-3.5 px-4 sm:px-6 w-[36%]">Benchmark Metric</th>
+          <th class="py-3.5 px-4 sm:px-6 w-[32%] bg-[#0070f3]/5 dark:bg-[#0070f3]/10 text-[#0070f3] dark:text-[#3291ff] font-bold">
+            ⚡ FrameExtract.com
+          </th>
+          <th class="py-3.5 px-4 sm:px-6 w-[32%] text-[#666666] dark:text-[#a1a1a1]">
+            {competitorName}
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#ebebeb] dark:divide-[#262626] text-[13px] sm:text-[14px]">
+        {rows.map((row) => (
+          <tr class="hover:bg-[#fafafa] dark:hover:bg-[#171717]/60 transition-colors">
+            <td class="py-3.5 px-4 sm:px-6 font-medium text-[#171717] dark:text-white align-top">
+              <div class="font-semibold">{row.feature}</div>
+              {row.category && (
+                <div class="text-[11px] font-mono text-[#888888] dark:text-[#737373] mt-0.5">{row.category}</div>
+              )}
+            </td>
+            <td class="py-3.5 px-4 sm:px-6 bg-[#0070f3]/5 dark:bg-[#0070f3]/10 font-medium text-[#171717] dark:text-white align-top">
+              <div class="flex items-start gap-2">
+                <span class="text-[#0070f3] dark:text-[#3291ff] font-bold">✓</span>
+                <span>{row.frameExtract}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 sm:px-6 text-[#666666] dark:text-[#a1a1a1] align-top">
+              <div class="flex items-start gap-2">
+                <span class={row.isAdvantage ? "text-[#ee0000] dark:text-[#ff4d4d]" : "text-[#888888]"}>
+                  {row.isAdvantage ? "✗" : "•"}
+                </span>
+                <span>{row.competitor}</span>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const useCases = [
+  {
+    title: "AI Dataset & LoRA Training Image Extraction",
+    description: "Extract numbered still images from compatible videos for Stable Diffusion, Flux LoRA training, YOLO computer vision, and Gaussian Splatting.",
+    href: "/use-cases/extract-frames-for-lora-and-ai-dataset-training/",
+    badge: "AI & ML",
+    tag: "Machine Learning"
+  },
+  {
+    title: "4K YouTube & Social Video Thumbnails",
+    description: "Grab pristine, uncompressed 4K still frames directly from raw video bitstreams without blurry OS screenshots, monitor scaling, or player UI chrome.",
+    href: "/use-cases/extract-4k-youtube-and-social-video-thumbnails/",
+    badge: "Creators",
+    tag: "Social Media"
+  },
+  {
+    title: "Private Dashcam & CCTV Evidence Extractor",
+    description: "Explore local video frame extraction for thumbnails, datasets, animation, and other workflows.",
+    href: "/use-cases/private-dashcam-and-cctv-frame-extractor/",
+    badge: "Confidential",
+    tag: "Legal & Security"
+  },
+  {
+    title: "Sports Biomechanics & Animation Analyzer",
+    description: "Step frame-by-frame through high-speed 60/120 FPS video to analyze golf swings, tennis strokes, athletic movements, and animation keyframes.",
+    href: "/use-cases/sports-biomechanics-and-animation-frame-by-frame-analyzer/",
+    badge: "Athletics",
+    tag: "Motion Study"
+  },
+  {
+    title: "Batch Video to PNG Sequence for VFX & Rotoscoping",
+    description: "Convert MP4 and MOV video into sequentially numbered, studio-grade 24-bit PNG image sequences ready for Blender, DaVinci Resolve, and After Effects.",
+    href: "/use-cases/batch-video-to-png-sequence-for-vfx-and-rotoscoping/",
+    badge: "VFX Studio",
+    tag: "Compositing"
+  }
+];
+---
+
+<Layout
+  title="Industry Use Cases & Workflows — FrameExtract"
+  description="Explore how AI researchers, YouTube creators, forensic analysts, sports coaches, and VFX studios use FrameExtract to extract high-speed, lossless video stills."
+  keywords="video frame extraction use cases, lora training dataset frames, 4k thumbnail extractor, dashcam frame extractor, golf swing video analysis, vfx png sequence"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Use Cases", url: "/use-cases/" }
+      ]} />
+
+      <div class="max-w-[900px] mb-8">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#7928ca]/10 border border-[#7928ca]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#7928ca] dark:text-[#d8ccf1] mb-3">
+          Specialized Professional Workflows
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Industry Use Cases &amp; Workflows
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          From training cutting-edge diffusion models to analyzing athletic biomechanics, discover how professionals leverage FrameExtract's hardware-accelerated engine.
+        </p>
+      </div>
+
+      <AiCitationHook
+        hook="FrameExtract provides customized presets and hardware-accelerated frame extraction across artificial intelligence training, digital media creation, forensic CCTV analysis, sports coaching, and studio visual effects. Every workflow executes 100% in-browser on local GPUs with zero cloud latency."
+        badge="Workflow Overview"
+        metrics={[
+          { label: "Hardware Decoding", value: "Varies", detail: "Depends on the browser and file" },
+          { label: "Color Depth", value: "24-Bit RGB", detail: "Lossless PNG Stills" },
+          { label: "Confidentiality", value: "Varies", detail: "Depends on the browser and file" },
+          { label: "Price", value: "$0 Free", detail: "No Watermarks" }
+        ]}
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-12">
+        {useCases.map((item) => (
+          <a
+            href={item.href}
+            class="group relative rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-7 shadow-sm transition-all hover:border-[#171717] dark:hover:border-white hover:shadow-md flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-mono font-medium text-[#888888] dark:text-[#737373] uppercase tracking-wider">
+                  {item.tag}
+                </span>
+                <span class="rounded-full bg-[#7928ca]/10 border border-[#7928ca]/30 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#7928ca] dark:text-[#d8ccf1]">
+                  {item.badge}
+                </span>
+              </div>
+              <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white group-hover:text-[#0070f3] dark:group-hover:text-[#3291ff] transition-colors mb-2">
+                {item.title}
+              </h2>
+              <p class="font-sans text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed mb-4">
+                {item.description}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#f5f5f5] dark:border-[#1e1e1e] flex items-center justify-between text-[13px] font-mono font-medium text-[#0070f3] dark:text-[#3291ff]">
+              <span>Explore Workflow Guide</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,171 @@
+---
+---
+
+<!-- Floating Widget Header Pill -->
+<header
+  id="floating-header"
+  class="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-[1140px] rounded-full border border-[#ebebeb]/90 dark:border-[#262626]/90 bg-white/85 dark:bg-[#121212]/85 backdrop-blur-xl shadow-stack-3 px-3.5 sm:px-5 py-2 transition-all duration-300 ease-out"
+>
+  <div class="flex items-center justify-between">
+    
+    <!-- Brand Logo -->
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <a href="/" class="flex items-center gap-2.5 group py-0.5">
+        <div class="flex h-7 w-7 items-center justify-center rounded-full bg-[#171717] dark:bg-white text-white dark:text-black shadow-sm transition-transform group-hover:scale-105">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <path d="M11.5 13.5c.32.4.5.94.5 1.5s-.18 1.1-.5 1.5"></path>
+            <path d="M15 12c.64.8 1 1.87 1 3s-.36 2.2-1 3"></path>
+            <path d="M8 15h.01"></path>
+          </svg>
+        </div>
+        <span class="font-sans text-[14px] sm:text-[15px] font-semibold tracking-[-0.3px] text-[#171717] dark:text-[#ededed]">
+          FrameExtract<span class="text-[#888888]">.com</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Desktop Centered Nav Links -->
+    <nav class="hidden md:flex items-center gap-1 text-[13px] sm:text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1]">
+      <a href="/tools/" class="rounded-full px-3 py-1 transition-colors hover:text-[#171717] dark:hover:text-white hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f]">Tools</a>
+      <a href="/compare/" class="rounded-full px-3 py-1 transition-colors hover:text-[#171717] dark:hover:text-white hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f]">Compare</a>
+      <a href="/use-cases/" class="rounded-full px-3 py-1 transition-colors hover:text-[#171717] dark:hover:text-white hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f]">Use Cases</a>
+      <a href="/questions/" class="rounded-full px-3 py-1 transition-colors hover:text-[#171717] dark:hover:text-white hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f]">Guides</a>
+      <a href="/about/" class="rounded-full px-3 py-1 transition-colors hover:text-[#171717] dark:hover:text-white hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f]">About</a>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="flex items-center gap-2">
+      <!-- Dark / Light Mode Toggle Button -->
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        aria-label="Toggle dark/light theme"
+        title="Toggle dark/light mode"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#141414] text-[#171717] dark:text-[#ededed] shadow-sm transition-all hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] hover:border-[#a1a1a1] dark:hover:border-[#404040] active:scale-95"
+      >
+        <!-- Sun Icon (Visible in Dark Mode) -->
+        <svg id="theme-sun-icon" class="hidden dark:block h-4 w-4 text-[#ededed]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <!-- Moon Icon (Visible in Light Mode) -->
+        <svg id="theme-moon-icon" class="block dark:hidden h-4 w-4 text-[#171717]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        class="md:hidden flex h-8 w-8 items-center justify-center rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#141414] text-[#171717] dark:text-[#ededed] hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] active:scale-95"
+      >
+        <svg id="hamburger-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg id="close-icon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-menu-drawer" class="hidden md:hidden mt-2 pt-3 border-t border-[#ebebeb] dark:border-[#262626] px-2 py-2">
+    <nav class="flex flex-col space-y-1 text-[14px] font-medium text-[#4d4d4d] dark:text-[#a1a1a1]">
+      <a href="/tools/" class="mobile-nav-link rounded-lg px-3 py-2 transition-colors hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] hover:text-[#171717] dark:hover:text-white">All Tools</a>
+      <a href="/compare/" class="mobile-nav-link rounded-lg px-3 py-2 transition-colors hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] hover:text-[#171717] dark:hover:text-white">Comparisons</a>
+      <a href="/use-cases/" class="mobile-nav-link rounded-lg px-3 py-2 transition-colors hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] hover:text-[#171717] dark:hover:text-white">Use Cases</a>
+      <a href="/questions/" class="mobile-nav-link rounded-lg px-3 py-2 transition-colors hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] hover:text-[#171717] dark:hover:text-white">Questions &amp; Guides</a>
+      <a href="/about/" class="mobile-nav-link rounded-lg px-3 py-2 transition-colors hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] hover:text-[#171717] dark:hover:text-white">About Us</a>
+      <a href="/contact/" class="mobile-nav-link rounded-lg px-3 py-2 transition-colors hover:bg-[#fafafa] dark:hover:bg-[#1f1f1f] hover:text-[#171717] dark:hover:text-white">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  // Mobile Menu Drawer Elements
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-menu-drawer');
+  const hamburgerIcon = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = !drawer.classList.contains('hidden');
+      if (isExpanded) {
+        drawer.classList.add('hidden');
+        hamburgerIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+      } else {
+        drawer.classList.remove('hidden');
+        hamburgerIcon?.classList.add('hidden');
+        closeIcon?.classList.remove('hidden');
+      }
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        drawer.classList.add('hidden');
+        hamburgerIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+      });
+    });
+  }
+
+  // Theme Toggle Logic
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  }
+
+  // Floating Header Auto-Hide as user scrolls beyond 'Client-side video utilities.'
+  const floatingHeader = document.getElementById('floating-header');
+  const targetTitle = document.getElementById('client-utilities-title');
+
+  function handleHeaderScroll() {
+    if (!floatingHeader) return;
+
+    if (targetTitle) {
+      const titleRect = targetTitle.getBoundingClientRect();
+      // Disappear as soon as the title scrolls past the top header area
+      if (titleRect.bottom <= 60) {
+        floatingHeader.classList.add('opacity-0', '-translate-y-12', 'pointer-events-none');
+      } else {
+        floatingHeader.classList.remove('opacity-0', '-translate-y-12', 'pointer-events-none');
+      }
+    } else {
+      if (window.scrollY > 80) {
+        floatingHeader.classList.add('opacity-0', '-translate-y-12', 'pointer-events-none');
+      } else {
+        floatingHeader.classList.remove('opacity-0', '-translate-y-12', 'pointer-events-none');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+  handleHeaderScroll();
+</script>

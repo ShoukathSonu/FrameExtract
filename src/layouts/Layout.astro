@@ -1,0 +1,203 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  analytics?: boolean;
+  schemas?: any[];
+}
+
+const {
+  title = "Ad Free Video Frame Extractor",
+  description = "Ad-free online video frame extractor. Extract frames from video (MP4, MOV, WEBM) to high-quality PNG or JPEG images by FPS, intervals, or timestamps. 100% private.",
+  keywords = "ad free video frame extractor, video frame extractor, frame extractor, extract frames from video, frame extractor from video, extract frames, frame extraction, extract frame, frame extract, video to frames, extract images from video, video frames per second, video to png, video to jpeg, split video into frames",
+  canonicalUrl: customCanonical,
+  ogImage = "https://frameextract.com/og-image.svg",
+  noindex = false,
+  analytics = true,
+  schemas = [],
+} = Astro.props;
+
+import "../styles/global.css";
+import { faqs } from "../components/FAQSection.astro";
+
+// Dynamically construct self-referencing canonical URL
+const siteUrl = Astro.site ? Astro.site.href.replace(/\/$/, '') : "https://frameextract.com";
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonicalUrl = customCanonical || new URL(normalizedPath, siteUrl).href;
+const isHomePage = rawPath === "/" || rawPath === "";
+
+// JSON-LD Structured Data for WebApplication
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FrameExtract — Ad Free Video Frame Extractor",
+  "alternateName": "Ad Free Video Frame Extractor Online",
+  "url": "https://frameextract.com/",
+  "description": description,
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All (Web Browser - Windows, macOS, Linux, ChromeOS, iOS, Android)",
+  "browserRequirements": "Requires WebCodecs, OffscreenCanvas support (Chrome 94+, Edge 94+, Safari 16.4+, Firefox 130+)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Ad-free video frame extractor with custom FPS control",
+    "Extract frames from video (MP4, MOV, WEBM, MKV)",
+    "Export video to PNG and JPEG image stills",
+    "Zero-server client-side WebCodecs GPU decoding",
+    "Instant streaming ZIP download for thousands of frames",
+    "Lossless video trimming and audio ripping",
+    "Video to GIF and MP4 compression"
+  ]
+};
+
+// JSON-LD Structured Data for WebSite
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "FrameExtract",
+  "url": "https://frameextract.com/",
+  "description": "High-speed client-side ad-free video frame extractor and video utility hub."
+};
+
+// JSON-LD Structured Data for FAQPage (homepage)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+
+// JSON-LD Structured Data for HowTo (homepage)
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Extract Frames from Video Online",
+  "description": "Step-by-step instructions to extract high-quality image frames from any video file (MP4, MOV, WEBM) using FrameExtract.",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Upload or Drop Your Video",
+      "text": "Select or drag and drop your video file (MP4, MOV, WEBM, MKV) into the Video Frame Extractor. The video loads 100% locally in your browser with zero server upload.",
+      "url": "https://frameextract.com/#tool-hub"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Select FPS & Image Format",
+      "text": "Choose custom frames per second (FPS), set a time interval (e.g., every 1s), or extract all frames. Select PNG for lossless clarity or JPEG for compact size.",
+      "url": "https://frameextract.com/#tool-hub"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Extract & Download ZIP",
+      "text": "Click 'Extract Video Frames'. Your GPU decodes the frames locally at high speed and packages them into an organized ZIP archive ready for instant download.",
+      "url": "https://frameextract.com/#tool-hub"
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && <link rel="sitemap" href="/sitemap-index.xml" />}
+
+    <!-- Structured Data (JSON-LD) -->
+    {!noindex && (
+      <>
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
+      </>
+    )}
+    {!noindex && isHomePage && (
+      <>
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+      </>
+    )}
+    {!noindex && schemas && schemas.length > 0 && schemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+    <slot name="head" />
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="FrameExtract" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="FrameExtract" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <meta name="twitter:url" content={canonicalUrl} />}
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Fonts: Geist Sans / Inter & Geist Mono / JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Early Theme Detection (Prevents FOUC) -->
+    <script is:inline>
+      (function() {
+        const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="relative bg-[#fafafa] text-[#171717] dark:bg-[#0a0a0a] dark:text-[#ededed] antialiased selection:bg-[#171717] selection:text-[#f2f2f2] dark:selection:bg-white dark:selection:text-black min-h-screen flex flex-col transition-colors duration-200">
+    <!-- Structural Vertical Edge Lines (Left & Right margin guide rails) -->
+    <div class="pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[1240px] border-x border-[#ebebeb]/70 dark:border-[#262626]/70 z-0"></div>
+    <div class="relative z-10 flex flex-col min-h-screen">
+      <slot />
+    </div>
+  </body>
+</html>

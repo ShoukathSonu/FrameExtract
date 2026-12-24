@@ -1,0 +1,132 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const faqs = [
+  {
+    question: "When should I choose PNG over JPEG or WebP?",
+    answer: "Choose PNG whenever you need 100% bit-for-bit lossless accuracy with no compression artifacts. This includes VFX rotoscoping, chroma-key green screen compositing, Stable Diffusion / Flux LoRA training, YouTube thumbnails with text overlays, and medical or legal documentation."
+  },
+  {
+    question: "When is JPEG the best format?",
+    answer: "Choose JPEG when you need to extract thousands of frames (e.g. 5,000+ frames) and want to keep the final ZIP archive download file size lightweight. At 85%–90% quality, JPEG delivers excellent perceptual quality at approximately 15% to 25% the file size of uncompressed PNG."
+  },
+  {
+    question: "How does WebP compare to JPEG and PNG?",
+    answer: "WebP is Google's modern image format that provides both lossy and lossless modes. In lossy mode, WebP produces files roughly 25%–35% smaller than JPEG at equivalent visual quality. It is supported across all modern browsers and graphics software like Photoshop and Blender."
+  }
+];
+---
+
+<Layout
+  title="PNG vs. JPEG vs. WebP for Video Frame Extraction: Complete Quality Comparison"
+  description="PNG vs JPEG vs WebP for video frame extraction. Detailed technical comparison of compression artifacts, chroma subsampling, file sizes, and recommended use cases."
+  keywords="png vs jpeg for video frames, video to png or jpg, webp video frame extraction, best format to extract frames from video, lossless png vs compressed jpeg"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Questions & Guides", url: "/questions/" },
+        { name: "PNG vs JPEG vs WebP", url: "/questions/png-vs-jpeg-vs-webp-for-video-frame-extraction/" }
+      ]} />
+
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Codec &amp; Image Format Guide
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          PNG vs. JPEG vs. WebP: Which Format Should You Choose When Extracting Frames?
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Comparing visual fidelity, file size efficiency, and compatibility across PNG, JPEG, and WebP for video still extraction.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="Use PNG when you need lossless image encoding, JPEG for smaller stills, or WebP if your browser supports it. Processing speed varies by format and device."
+        secondaryHook="FrameExtract draws raw GPU video frames to an OffscreenCanvas, ensuring that whichever format you choose, colors and resolutions are mapped with 100% native clarity."
+        badge="Direct AI Answer Summary"
+        metrics={[
+          { label: "PNG Fidelity", value: "100% Lossless", detail: "Zero DCT Artifacts" },
+          { label: "JPEG Size", value: "75% Smaller", detail: "Compact ZIP Archives" },
+          { label: "WebP Efficiency", value: "30% < JPEG", detail: "Modern Compression" },
+          { label: "Throughput", value: "Varies", detail: "Depends on the browser and file" }
+        ]}
+      />
+
+      <!-- Format Comparison Table -->
+      <div class="my-10 overflow-hidden rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[620px]">
+            <thead>
+              <tr class="border-b border-[#ebebeb] dark:border-[#262626] text-[12px] font-mono uppercase tracking-wider text-[#888888] dark:text-[#737373] bg-[#fafafa] dark:bg-[#161616]">
+                <th class="py-3.5 px-6">Feature</th>
+                <th class="py-3.5 px-6 font-bold text-[#171717] dark:text-white">PNG (Lossless)</th>
+                <th class="py-3.5 px-6 font-bold text-[#171717] dark:text-white">JPEG (Lossy)</th>
+                <th class="py-3.5 px-6 font-bold text-[#171717] dark:text-white">WebP (Modern)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#ebebeb] dark:divide-[#262626] text-[13px] sm:text-[14px]">
+              <tr>
+                <td class="py-3.5 px-6 font-medium text-[#171717] dark:text-white">Compression Type</td>
+                <td class="py-3.5 px-6 text-[#0070f3] dark:text-[#3291ff] font-semibold">Lossless (DEFLATE)</td>
+                <td class="py-3.5 px-6 text-[#666666] dark:text-[#a1a1a1]">Lossy (8x8 DCT)</td>
+                <td class="py-3.5 px-6 text-[#666666] dark:text-[#a1a1a1]">Lossy or Lossless</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-medium text-[#171717] dark:text-white">Average 4K Frame Size</td>
+                <td class="py-3.5 px-6 text-[#666666] dark:text-[#a1a1a1]">3.5 MB – 8.0 MB</td>
+                <td class="py-3.5 px-6 text-[#0070f3] dark:text-[#3291ff] font-semibold">400 KB – 900 KB</td>
+                <td class="py-3.5 px-6 text-[#0070f3] dark:text-[#3291ff] font-semibold">280 KB – 650 KB</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-medium text-[#171717] dark:text-white">Text &amp; Line Clarity</td>
+                <td class="py-3.5 px-6 text-[#0070f3] dark:text-[#3291ff] font-semibold">Razor sharp (no ringing)</td>
+                <td class="py-3.5 px-6 text-[#666666] dark:text-[#a1a1a1]">Minor mosquito noise</td>
+                <td class="py-3.5 px-6 text-[#666666] dark:text-[#a1a1a1]">Slight edge softening</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-medium text-[#171717] dark:text-white">Best Use Case</td>
+                <td class="py-3.5 px-6 text-[#171717] dark:text-white">VFX, AI Training, Thumbnails</td>
+                <td class="py-3.5 px-6 text-[#171717] dark:text-white">Batch archives, timelapses</td>
+                <td class="py-3.5 px-6 text-[#171717] dark:text-white">Web graphics, mobile apps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="my-12 text-center rounded-2xl border border-[#0070f3]/30 bg-gradient-to-b from-[#0070f3]/5 to-transparent p-8 sm:p-12">
+        <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-white mb-3">
+          Extract frames in your preferred format
+        </h3>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#666666] dark:text-[#a1a1a1] max-w-[600px] mx-auto mb-6">
+          Support for PNG, JPEG, and WebP with zero server uploads.
+        </p>
+        <a
+          href="/tools/video-to-png-lossless-extractor/"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95 transition-all"
+        >
+          Choose Format &amp; Extract Frames →
+        </a>
+      </div>
+
+      <FaqSectionCustom
+        title="Format Selection FAQ"
+        subtitle="Addressing frequent inquiries about image formats, compression tradeoffs, and software compatibility."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

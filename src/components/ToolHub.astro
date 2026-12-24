@@ -1,0 +1,370 @@
+---
+interface Props {
+  initialTool?: 'frame-extract' | 'audio-extract' | 'trimmer' | 'gif-maker' | 'compressor' | 'subtitles';
+  title?: string;
+  subtitle?: string;
+  isH1?: boolean;
+  showFrameShortcuts?: boolean;
+  className?: string;
+}
+
+const {
+  initialTool = 'frame-extract',
+  title = 'Client-side video utilities.',
+  subtitle = 'Extract exact frames, rip audio, trim clips, and generate GIFs 100% locally in your browser. Zero server uploads.',
+  isH1 = false,
+  showFrameShortcuts = false,
+  className = '',
+} = Astro.props;
+
+const isFrame = initialTool === 'frame-extract';
+const isAudio = initialTool === 'audio-extract';
+const isTrim = initialTool === 'trimmer';
+const isGif = initialTool === 'gif-maker';
+const isCompress = initialTool === 'compressor';
+const isSub = initialTool === 'subtitles';
+
+const activeBtnClass = "tool-tab-btn active flex flex-col items-center gap-1 rounded-lg p-2.5 sm:p-3 text-center transition-all bg-[#fafafa] dark:bg-[#1f1f1f] border border-[#171717]/10 dark:border-white/15 text-[#171717] dark:text-white shadow-sm";
+const inactiveBtnClass = "tool-tab-btn flex flex-col items-center gap-1 rounded-lg p-2.5 sm:p-3 text-center transition-all hover:bg-[#fafafa] dark:hover:bg-[#1a1a1a] text-[#4d4d4d] dark:text-[#a1a1a1] hover:text-[#171717] dark:hover:text-white border border-transparent";
+---
+
+<section id="tool-hub" class={`scroll-mt-4 sm:scroll-mt-6 pb-12 sm:pb-16 md:pb-20 border-b border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors duration-200 ${className || 'pt-10 sm:pt-12 md:pt-14'}`}>
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+    
+    {showFrameShortcuts ? (
+      <div class="film-intro">
+        <div class="film-intro-copy">
+          <h1 id="client-utilities-title">{title}</h1>
+          <div class="film-actions">
+            <button id="btn-home-capture-frame" type="button">Capture one frame</button>
+            <a href="/tools/video-to-png-lossless-extractor/?preset=1fps#frame-extractor">Extract 1 frame per second</a>
+          </div>
+        </div>
+        <div class="contact-sheet" aria-hidden="true">
+          {[0, 1, 2].map((frame) => (
+            <div class:list={['contact-frame', { selected: frame === 1 }]}>
+              <svg viewBox="0 0 120 78" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="120" height="78" fill="#d1d2ce"/>
+                <circle cx={64 + frame * 8} cy="23" r="9" fill="#f6f4ed"/>
+                <path d={`M0 61 L${20 + frame * 6} 37 L45 52 L${74 + frame * 4} 22 L120 60 V78 H0Z`} fill="#777d7b"/>
+                <path d={`M0 38 L${29 + frame * 4} 62 L69 56 L120 71 V78 H0Z`} fill="#383d3b"/>
+              </svg>
+              <span>00:0{frame + 1}.00</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="mb-6 sm:mb-8 text-center">
+        {isH1 ? (
+          <h1 id="client-utilities-title" class="font-sans text-2xl sm:text-3xl md:text-[36px] font-semibold tracking-[-0.8px] sm:tracking-[-1.28px] text-[#171717] dark:text-white mb-2 sm:mb-3">{title}</h1>
+        ) : (
+          <h2 id="client-utilities-title" class="font-sans text-2xl sm:text-3xl md:text-[36px] font-semibold tracking-[-0.8px] sm:tracking-[-1.28px] text-[#171717] dark:text-white mb-2 sm:mb-3">{title}</h2>
+        )}
+        <p class="font-sans text-[14px] sm:text-[16px] text-[#4d4d4d] dark:text-[#a1a1a1] max-w-[600px] mx-auto">{subtitle}</p>
+      </div>
+    )}
+
+    <!-- Tool Switcher Tabs -->
+    <div class="mb-6 sm:mb-8">
+      <div id="tool-switcher" data-initial-tool={initialTool} class:list={[showFrameShortcuts && 'film-tools', "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-2 shadow-stack-2"]}>
+        
+        <button type="button" class={isFrame ? activeBtnClass : inactiveBtnClass} data-tool="frame-extract">
+          <span class="text-lg sm:text-xl">📸</span>
+          <span class="font-sans text-[12px] sm:text-[13px] font-semibold">Frame Extractor</span>
+          <span class="rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8]">Native ⚡</span>
+        </button>
+
+        <button type="button" class={isAudio ? activeBtnClass : inactiveBtnClass} data-tool="audio-extract">
+          <span class="text-lg sm:text-xl">🎵</span>
+          <span class="font-sans text-[12px] sm:text-[13px] font-semibold">Audio Ripper</span>
+          <span class="rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8]">Native ⚡</span>
+        </button>
+
+        <button type="button" class={isTrim ? activeBtnClass : inactiveBtnClass} data-tool="trimmer">
+          <span class="text-lg sm:text-xl">✂️</span>
+          <span class="font-sans text-[12px] sm:text-[13px] font-semibold">Lossless Trim</span>
+          <span class="rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8]">Native ⚡</span>
+        </button>
+
+        <button type="button" class={isGif ? activeBtnClass : inactiveBtnClass} data-tool="gif-maker">
+          <span class="text-lg sm:text-xl">🎞️</span>
+          <span class="font-sans text-[12px] sm:text-[13px] font-semibold">Video to GIF</span>
+          <span class="rounded-full bg-[#ff0080]/10 border border-[#ff0080]/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-[#eb367f] dark:text-[#ff0080]">WASM 🔮</span>
+        </button>
+
+        <button type="button" class={isCompress ? activeBtnClass : inactiveBtnClass} data-tool="compressor">
+          <span class="text-lg sm:text-xl">🗜️</span>
+          <span class="font-sans text-[12px] sm:text-[13px] font-semibold">Compressor</span>
+          <span class="rounded-full bg-[#ff0080]/10 border border-[#ff0080]/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-[#eb367f] dark:text-[#ff0080]">WASM 🔮</span>
+        </button>
+
+        <button type="button" class={isSub ? activeBtnClass : inactiveBtnClass} data-tool="subtitles">
+          <span class="text-lg sm:text-xl">💬</span>
+          <span class="font-sans text-[12px] sm:text-[13px] font-semibold">Subtitle Tool</span>
+          <span class="rounded-full bg-[#7928ca]/10 border border-[#7928ca]/30 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-[#7928ca] dark:text-[#d8ccf1]">Hybrid ✨</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage 1: DropZone Card (Compact) -->
+    <div id="dropzone-container" class="rounded-xl border-2 border-dashed border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-4 sm:p-5 md:p-6 text-center transition-all hover:border-[#171717] dark:hover:border-white shadow-stack-2 mb-5 sm:mb-6">
+      <input type="file" id="video-file-input" accept="video/*,audio/*,.mp4,.mov,.m4v,.webm,.mkv,.avi" class="sr-only" />
+      
+      <div id="dropzone-trigger" class="flex flex-col items-center gap-2 sm:gap-2.5 cursor-pointer py-1.5 sm:py-2">
+        <div class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#fafafa] dark:bg-[#1a1a1a] border border-[#ebebeb] dark:border-[#262626] text-[#171717] dark:text-white transition-transform hover:scale-105">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-sans text-[15px] sm:text-base font-semibold text-[#171717] dark:text-white mb-0.5">Select or drop a video file</h3>
+          <p class="font-sans text-[12px] sm:text-[13px] text-[#888888] dark:text-[#737373]">MP4, MOV, WEBM, MKV with instant local hardware decoding</p>
+        </div>
+        <button type="button" class="mt-1 inline-flex h-8 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-5 text-[12px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95">
+          Browse Video File
+        </button>
+      </div>
+
+      <!-- Video Metadata Banner -->
+      <div id="video-meta-banner" class="hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#181818] p-3.5 sm:p-4 text-left">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#171717] dark:bg-white text-white dark:text-black">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div id="meta-file-name" class="font-sans text-[15px] font-semibold text-[#171717] dark:text-white truncate max-w-[240px] sm:max-w-[380px]">video.mp4</div>
+            <div class="flex flex-wrap gap-1.5 mt-1 font-mono text-[11px] text-[#4d4d4d] dark:text-[#a1a1a1]">
+              <span id="meta-codec" class="rounded bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] px-1.5 py-0.5">H.264</span>
+              <span id="meta-resolution" class="rounded bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] px-1.5 py-0.5">1920x1080</span>
+              <span id="meta-duration" class="rounded bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] px-1.5 py-0.5">00:15.20</span>
+              <span id="meta-fps" class="rounded bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] px-1.5 py-0.5">~30 FPS</span>
+              <span id="meta-samples" class="rounded bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] px-1.5 py-0.5">~450 Frames</span>
+              <span id="meta-size" class="rounded bg-white dark:bg-[#121212] border border-[#ebebeb] dark:border-[#262626] px-1.5 py-0.5 text-[#888888] dark:text-[#737373]">14.2 MB</span>
+            </div>
+          </div>
+        </div>
+        <button id="btn-change-video" type="button" class="w-full sm:w-auto inline-flex h-8 items-center justify-center rounded-md border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] px-3.5 text-[12px] font-medium text-[#171717] dark:text-white shadow-sm hover:bg-[#f5f5f5] dark:hover:bg-[#1f1f1f] active:scale-95">
+          Change Video
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage 2: Interactive Video Player & Timeline Scrubber (When Video Loaded) -->
+    <div id="video-preview-workspace" class="hidden rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-4 sm:p-6 shadow-stack-3 mb-6 sm:mb-8">
+      <div class="flex items-center justify-between pb-3 border-b border-[#ebebeb] dark:border-[#262626] mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🎬</span>
+          <h3 class="font-sans text-[15px] sm:text-base font-semibold text-[#171717] dark:text-white">Interactive Frame Scrubber &amp; Player</h3>
+        </div>
+        <span class="font-mono text-[11px] text-[#888888] dark:text-[#737373]">Seek to exact frame</span>
+      </div>
+
+      <!-- Video Display Container -->
+      <div class="relative aspect-video max-h-[460px] w-full rounded-xl bg-black overflow-hidden flex items-center justify-center mb-4">
+        <video id="main-video-player" class="max-h-full max-w-full object-contain" playsinline preload="auto"></video>
+        <canvas id="hidden-capture-canvas" class="hidden"></canvas>
+      </div>
+
+      <!-- Scrubber & Frame-Stepping Controls -->
+      <div class="space-y-3">
+        <!-- Progress Range Slider -->
+        <div class="flex items-center gap-3">
+          <input
+            type="range"
+            id="video-timeline-scrubber"
+            min="0"
+            max="100"
+            value="0"
+            step="0.001"
+            class="w-full h-2 rounded-lg bg-[#ebebeb] dark:bg-[#262626] accent-[#171717] dark:accent-white cursor-pointer"
+          />
+        </div>
+
+        <!-- Control Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2">
+            <!-- Play/Pause -->
+            <button
+              id="btn-play-pause"
+              type="button"
+              class="inline-flex h-9 items-center justify-center rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#181818] px-3.5 text-[13px] font-medium text-[#171717] dark:text-white hover:bg-[#ebebeb] dark:hover:bg-[#222222] active:scale-95"
+            >
+              <span id="play-btn-icon">▶</span> <span id="play-btn-label" class="ml-1.5">Play</span>
+            </button>
+
+            <!-- Prev Frame -->
+            <button
+              id="btn-prev-frame"
+              type="button"
+              title="Step 1 frame backward"
+              class="inline-flex h-9 items-center justify-center rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#181818] px-3 text-[13px] font-medium text-[#171717] dark:text-white hover:bg-[#ebebeb] dark:hover:bg-[#222222] active:scale-95"
+            >
+              <span>◀ -1 Frame</span>
+            </button>
+
+            <!-- Next Frame -->
+            <button
+              id="btn-next-frame"
+              type="button"
+              title="Step 1 frame forward"
+              class="inline-flex h-9 items-center justify-center rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#181818] px-3 text-[13px] font-medium text-[#171717] dark:text-white hover:bg-[#ebebeb] dark:hover:bg-[#222222] active:scale-95"
+            >
+              <span>+1 Frame ▶</span>
+            </button>
+          </div>
+
+          <!-- Timestamp Display -->
+          <div class="flex items-center gap-3">
+            <div class="font-mono text-[13px] font-medium text-[#171717] dark:text-white">
+              <span id="player-current-time">00:00.00</span> / <span id="player-total-duration">00:00.00</span>
+            </div>
+
+            <!-- Instant Capture Button -->
+            <button
+              id="btn-capture-current-frame"
+              type="button"
+              class="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#171717] dark:bg-white px-4 text-[13px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95"
+            >
+              <span>📸</span>
+              <span>Capture This Frame</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 3: Dynamic Tool Settings Container -->
+    <div id="dynamic-settings-container" class="mb-6 sm:mb-8"></div>
+
+    <!-- Stage 4: Universal Progress Dashboard -->
+    <div id="progress-section" class="hidden rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-4 sm:p-6 shadow-stack-3 mb-6 sm:mb-8">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-[#ebebeb] dark:border-[#262626] mb-4 sm:mb-5">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#0070f3] animate-pulse"></span>
+          <span id="extraction-status-text" class="font-sans text-[13px] sm:text-[15px] font-semibold text-[#171717] dark:text-white">Decoding video frames...</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-[12px] w-full sm:w-auto justify-between sm:justify-start">
+          <div class="rounded border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#181818] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[#4d4d4d] dark:text-[#a1a1a1]">
+            Speed: <strong id="telemetry-speed" class="text-[#171717] dark:text-white">--</strong>
+          </div>
+          <div class="rounded border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#181818] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[#4d4d4d] dark:text-[#a1a1a1]">
+            Elapsed: <strong id="telemetry-elapsed" class="text-[#171717] dark:text-white">0s</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-2 w-full overflow-hidden rounded-full bg-[#f5f5f5] dark:bg-[#262626] mb-3 sm:mb-4">
+        <div id="progress-bar-fill" class="h-full bg-[#171717] dark:bg-white transition-all duration-100" style="width: 0%;"></div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] sm:text-[13px] font-mono text-[#888888] dark:text-[#737373] mb-4 sm:mb-6">
+        <div>Saved: <strong id="counter-saved" class="text-[#171717] dark:text-white">0</strong> <span id="counter-total"></span> (<span id="counter-percent">0%</span>)</div>
+        <div>Time: <span id="counter-time">00:00.00</span></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="relative aspect-video rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#171717] overflow-hidden flex items-center justify-center">
+          <img id="live-preview-img" class="max-h-full max-w-full object-contain" alt="Live extraction preview" />
+          <div id="live-frame-overlay" class="absolute bottom-2 right-2 rounded bg-black/70 px-2 py-0.5 font-mono text-[10px] text-white">Active Stream</div>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#181818] p-3.5 sm:p-4 text-[12px] sm:text-[13px] text-[#4d4d4d] dark:text-[#a1a1a1]">
+          <div class="space-y-1.5 sm:space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[#0070f3]">✓</span>
+              <span>Isolated Worker thread execution</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[#0070f3]">✓</span>
+              <span>Direct GPU hardware decoding</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[#0070f3]">✓</span>
+              <span>Incremental frame processing</span>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-3 sm:pt-4">
+            <button id="btn-cancel-extract" type="button" class="w-full sm:w-auto inline-flex h-8 items-center justify-center rounded-md border border-[#ee0000]/30 bg-[#f7d4d6]/30 dark:bg-[#ee0000]/20 px-3 text-[12px] font-medium text-[#ee0000] dark:text-[#ff4d4d] hover:bg-[#f7d4d6]/60 dark:hover:bg-[#ee0000]/30 active:scale-95">
+              Cancel Task
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 5: Results & Output Gallery -->
+    <div id="gallery-section" class="hidden rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-4 sm:p-6 shadow-stack-3 mb-6 sm:mb-8">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 border-b border-[#ebebeb] dark:border-[#262626] mb-4 sm:mb-6">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0070f3]/10 text-[#0070f3]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3 id="gallery-title" class="font-sans text-lg sm:text-xl font-semibold text-[#171717] dark:text-white">Extraction Complete!</h3>
+            <p id="gallery-summary-text" class="font-sans text-[12px] sm:text-[14px] text-[#888888] dark:text-[#737373]">Ready for download</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+          <button id="btn-download-zip" type="button" class="inline-flex h-10 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-6 text-[13px] sm:text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95">
+            <span>Download Frames (.ZIP)</span>
+          </button>
+          <button id="btn-extract-another" type="button" class="inline-flex h-10 items-center justify-center rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#181818] px-5 text-[13px] sm:text-[14px] font-medium text-[#171717] dark:text-white hover:bg-[#fafafa] dark:hover:bg-[#222222] active:scale-95">
+            Extract Other Frames
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid for Thumbnails -->
+      <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 max-h-[460px] overflow-y-auto p-1"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Toast Notifications Container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Include Core Hub Script (Vite Bundled) -->
+<script>
+  import '../app.js';
+</script>
+
+<style>
+  .film-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(12px,3vw,36px) 0 clamp(24px,4vw,48px)}
+  .film-intro h1{font-weight:650;font-size:clamp(2rem,4.7vw,4.15rem);line-height:1.02;letter-spacing:-.065em;max-width:15ch;text-wrap:balance}
+  .film-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:.875rem;font-weight:600}
+  .film-actions button,.film-actions a{display:inline-flex;min-height:44px;align-items:center}
+  .film-actions button{background:#171717;color:white;padding:0 17px;border-radius:8px;cursor:pointer}
+  .film-actions button:hover{background:#363636}
+  .film-actions a{text-decoration:underline;text-underline-offset:4px}
+  .film-actions :is(button,a):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+  .film-actions button:focus-visible{outline-color:#171717}
+  :global(.dark) .film-actions button{background:white;color:#171717}
+  :global(.dark) .film-actions button:hover{background:#e7e7e7}
+  :global(.dark) .film-actions button:focus-visible{outline-color:white}
+  .contact-sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:13px 10px;border-radius:5px;background:#222421;box-shadow:0 10px 30px #0002;transform:rotate(-2deg)}
+  .contact-frame{min-width:0;border:1px solid transparent;padding:4px;opacity:.66}
+  .contact-frame.selected{border-color:#f3cb73;opacity:1}
+  .contact-frame svg{width:100%;aspect-ratio:20/13;display:block}
+  .contact-frame span{display:block;margin:5px 0 0;color:#f5f4ec;font:500 clamp(.55rem,.9vw,.7rem) ui-monospace,monospace;white-space:nowrap}
+  .contact-frame.selected span{color:#ffe0a0}
+  .film-tools button{min-height:44px}
+  .film-tools button > span:first-child,.film-tools button > span:last-child{display:none}
+  @media(max-width:700px){
+    .film-intro{grid-template-columns:minmax(0,1fr);gap:18px}
+    .film-intro h1{font-size:clamp(2.1rem,8vw,3rem)}
+    .film-actions{margin-top:16px}
+    .contact-sheet{width:100%;max-width:365px;transform:none;padding:5px 8px}
+    .contact-frame svg{aspect-ratio:3/1}
+  }
+  @media(max-width:370px){.film-actions{gap:2px 12px}.film-intro h1{font-size:1.95rem}}
+</style>

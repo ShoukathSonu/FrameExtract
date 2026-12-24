@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Privacy Policy — FrameExtract | 100% Zero-Server Guarantee"
+  description="Our strict zero-server privacy policy. Your video bytes never leave your browser."
+>
+  <Header />
+
+  <main class="flex-1">
+    <!-- Header -->
+    <section class="relative overflow-hidden py-14 sm:py-16 hero-mesh-gradient border-b border-[#ebebeb] dark:border-[#262626]">
+      <div class="mx-auto max-w-[840px] px-4 sm:px-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white/90 dark:bg-[#141414]/90 px-3 py-1 text-[11px] sm:text-[12px] font-mono text-[#4d4d4d] dark:text-[#a1a1a1] shadow-sm backdrop-blur-sm mb-4">
+          <span>UPDATED: AUGUST 2026</span>
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl font-semibold tracking-[-1.2px] text-[#171717] dark:text-white mb-3">
+          Privacy Policy
+        </h1>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-[1.6]">
+          FrameExtract is engineered from the ground up as a zero-server, 100% local client-side video processing application. We believe the safest video data is the data that never gets uploaded.
+        </p>
+      </div>
+    </section>
+
+    <!-- Body Sections -->
+    <section class="py-12 sm:py-16 bg-[#fafafa] dark:bg-[#0a0a0a]">
+      <div class="mx-auto max-w-[840px] px-4 sm:px-6">
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-10 shadow-stack-2 space-y-8 text-[14px] sm:text-[15px] leading-[1.7] text-[#4d4d4d] dark:text-[#a1a1a1]">
+          
+          <!-- Section 1 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              1. Zero Video Uploads &amp; Complete Local Processing
+            </h2>
+            <p>
+              When you drop, select, or process a video file (.mp4, .mov, .webm, .mkv, etc.) on FrameExtract, <strong>no video bytes, frames, audio streams, or thumbnails are transmitted over the internet or uploaded to any cloud server</strong>.
+            </p>
+            <p class="mt-2">
+              All demuxing, decoding, extraction, trimming, and ZIP creation occurs entirely inside your local web browser using native hardware decoders (<code class="font-mono text-[12px] bg-[#f5f5f5] dark:bg-[#1f1f1f] px-1 py-0.5 rounded">WebCodecs API</code>) and dedicated Web Workers.
+            </p>
+          </div>
+
+          <!-- Section 2 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              2. Origin Private File System (OPFS) Storage
+            </h2>
+            <p>
+              When you opt into saving extracted frames or export archives to browser storage, files are written directly into your browser's private sandboxed file system (OPFS).
+            </p>
+            <p class="mt-2">
+              This storage is isolated to your local device and your specific browser profile. No third party (including FrameExtract) has access to your OPFS directory. You can view, download, or permanently erase this data at any time via the <strong>OPFS Storage</strong> manager.
+            </p>
+          </div>
+
+          <!-- Section 3 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              3. Analytics &amp; Cookies
+            </h2>
+            <p>
+              We do not use tracking cookies or invasive marketing beacons. If minimal aggregate page-view metrics are collected to monitor site uptime, they never contain filenames, video durations, resolutions, or personal identifiers.
+            </p>
+          </div>
+
+          <!-- Section 4 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              4. GDPR &amp; CCPA Compliance
+            </h2>
+            <p>
+              Because FrameExtract does not collect, store, sell, or process personal data on remote servers:
+            </p>
+            <ul class="list-disc pl-5 mt-2 space-y-1.5">
+              <li>There is no personal data stored on our infrastructure to request, export, or delete.</li>
+              <li>Your rights under GDPR, CCPA, and global privacy frameworks are intrinsically protected by design.</li>
+            </ul>
+          </div>
+
+          <!-- Section 5 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              5. Contact Us
+            </h2>
+            <p>
+              If you have any questions or security concerns regarding our client-side architecture, you can contact us at <a href="mailto:support@frameextract.com" class="text-[#0070f3] dark:text-[#00dfd8] underline font-mono">support@frameextract.com</a>.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

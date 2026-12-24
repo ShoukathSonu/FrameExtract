@@ -1,0 +1,12 @@
+# Explicit 301 Permanent Redirects for non-trailing slash routes
+/about         /about/    301
+/contact       /contact/  301
+/privacy       /privacy/  301
+/terms         /terms/    301
+
+# Clean .html redirects
+/index.html    /          301
+/about.html    /about/    301
+/contact.html  /contact/  301
+/privacy.html  /privacy/  301
+/terms.html    /terms/    301

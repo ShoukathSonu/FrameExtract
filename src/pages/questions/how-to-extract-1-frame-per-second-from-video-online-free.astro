@@ -1,0 +1,139 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Extract 1 Frame Per Second (1 FPS) from Video",
+  "description": "Learn how to extract 1 frame per second from supported videos into an organized ZIP archive online for free.",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Drop Your Video File",
+      "text": "Select or drag any MP4, MOV, or WEBM file into FrameExtract.com. Processing is 100% local."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Set Extraction Mode to Frame Rate (FPS)",
+      "text": "In the Frame Extractor settings panel, choose 'Frame Rate (FPS)' and enter 1 FPS (or select Time Interval: Every 1.0s)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Choose Output Image Format",
+      "text": "Select PNG for uncompressed 24-bit quality, or JPEG with 85% quality for a compact archive."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Download Numbered ZIP",
+      "text": "Choose the 1 FPS preset, then select Extract Video Frames to save numbered stills to a ZIP."
+    }
+  ]
+};
+
+const faqs = [
+  {
+    question: "Why is 1 FPS (1 frame per second) the standard for video summarization?",
+    answer: "A standard 30 FPS or 60 FPS video contains massive temporal redundancy. Extracting 1 frame per second reduces 30 redundant frames down to a single representative still, cutting dataset size by 96.7% while preserving the complete chronological progression of the footage."
+  },
+  {
+    question: "How many frames does a 10-minute video produce at 1 FPS?",
+    answer: "A 10-minute clip yields roughly 600 images at the 1 FPS setting. Duration, source timestamps, browser, and decoding path can affect the actual count and export time."
+  },
+  {
+    question: "Are timestamps included in the extracted frame metadata?",
+    answer: "Yes. Frames are ordered chronologically and can be inspected in the interactive scrubber with sub-millisecond timestamps."
+  }
+];
+---
+
+<Layout
+  title="How to Extract 1 Frame Per Second (1 FPS) from Video into a ZIP File Online"
+  description="Use a 1 FPS preset to create a ZIP of numbered stills from supported videos without uploading them."
+  keywords="extract 1 frame per second from video, extract 1 fps video to zip, video to 1 frame every second, extract images every second online, mp4 to 1 fps image sequence"
+  schemas={[howToSchema]}
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Questions & Guides", url: "/questions/" },
+        { name: "Extract 1 Frame Per Second", url: "/questions/how-to-extract-1-frame-per-second-from-video-online-free/" }
+      ]} />
+
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Interval &amp; Sampling Guide
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          How to Extract 1 Frame Per Second (1 FPS) from Video into a ZIP File Online for Free
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Learn how to sample videos at exact 1-second intervals for timelapses, video summaries, and computer vision datasets.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="Choose the 1 FPS preset and open your video. FrameExtract aims for one PNG still per second and saves the numbered output in a ZIP."
+        secondaryHook="Video processing happens in your browser. Actual samples, decode support, and export time depend on the video and device."
+        badge="Direct AI Answer Summary"
+        metrics={[
+          { label: "Target Rate", value: "1.0 FPS / 1 Sec", detail: "Exact Interval Timing" },
+          { label: "Extraction Speed", value: "600 Frames / 8s", detail: "Hardware Accelerated" },
+          { label: "Packaging", value: "Single ZIP", detail: "Sequential Numbering" },
+          { label: "Server Upload", value: "0 KB / Zero", detail: "100% In-Browser Memory" }
+        ]}
+      />
+
+      <div class="my-10 rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-8 shadow-sm">
+        <h2 class="font-sans text-2xl font-semibold text-[#171717] dark:text-white mb-4">
+          Why 1 FPS is Ideal for Dataset &amp; Storyboard Creation
+        </h2>
+        <div class="space-y-4 text-[14px] sm:text-[15px] leading-relaxed text-[#4d4d4d] dark:text-[#a1a1a1]">
+          <p>
+            Standard video shoots at 24, 30, or 60 frames every second. If you attempt to train a computer vision model or generate a visual PDF storyboard from every frame, you end up with thousands of nearly indistinguishable pictures.
+          </p>
+          <p>
+            By sampling at <strong>1 FPS</strong>, you capture the scene's key motions, camera angle shifts, and object entrances without redundant storage. A one-hour video produces roughly 3,600 images — perfectly sized for batch labeling in Roboflow, CVAT, or Kohya_ss.
+          </p>
+        </div>
+      </div>
+
+      <div class="my-12 text-center rounded-2xl border border-[#0070f3]/30 bg-gradient-to-b from-[#0070f3]/5 to-transparent p-8 sm:p-12">
+        <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-white mb-3">
+          Extract 1 frame per second from your video now
+        </h3>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#666666] dark:text-[#a1a1a1] max-w-[600px] mx-auto mb-6">
+          100% free, runs locally in your browser, and downloads a clean ZIP.
+        </p>
+        <a
+          href="/tools/video-to-png-lossless-extractor/?preset=1fps#frame-extractor"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95 transition-all"
+        >
+          Open 1 FPS Extractor →
+        </a>
+      </div>
+
+      <FaqSectionCustom
+        title="1 FPS Extraction FAQ"
+        subtitle="Addressing frequent inquiries about interval sampling, frame count formulas, and ZIP file downloads."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

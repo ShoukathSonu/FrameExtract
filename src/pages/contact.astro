@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Contact Us — FrameExtract | Feedback & Bug Reports"
+  description="Have feedback, questions, or feature requests? Contact the FrameExtract video engineering team."
+>
+  <Header />
+
+  <main class="flex-1">
+    <!-- Header -->
+    <section class="relative overflow-hidden py-14 sm:py-16 hero-mesh-gradient border-b border-[#ebebeb] dark:border-[#262626]">
+      <div class="mx-auto max-w-[840px] px-4 sm:px-6 text-center">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white/90 dark:bg-[#141414]/90 px-3 py-1 text-[11px] sm:text-[12px] font-mono text-[#4d4d4d] dark:text-[#a1a1a1] shadow-sm backdrop-blur-sm mb-4">
+          <span>GET IN TOUCH</span>
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl font-semibold tracking-[-1.2px] text-[#171717] dark:text-white mb-3">
+          Contact the team.
+        </h1>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#4d4d4d] dark:text-[#a1a1a1] max-w-[560px] mx-auto leading-[1.6]">
+          Found an unhandled video codec? Want a new client-side editing tool? We'd love to hear your feedback.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12 sm:py-16 bg-[#fafafa] dark:bg-[#0a0a0a]">
+      <div class="mx-auto max-w-[960px] px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Contact Information Cards (1-col) -->
+        <div class="space-y-4">
+          
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-5 sm:p-6 shadow-stack-1">
+            <div class="text-xl mb-2">💬</div>
+            <h3 class="font-sans text-base font-semibold text-[#171717] dark:text-white mb-1">Direct Support</h3>
+            <p class="text-[13px] text-[#4d4d4d] dark:text-[#a1a1a1] mb-2 leading-[1.5]">For technical inquiries and bug reports:</p>
+            <a href="mailto:support@frameextract.com" class="font-mono text-[13px] font-medium text-[#0070f3] dark:text-[#00dfd8] hover:underline">support@frameextract.com</a>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-5 sm:p-6 shadow-stack-1">
+            <div class="text-xl mb-2">🐙</div>
+            <h3 class="font-sans text-base font-semibold text-[#171717] dark:text-white mb-1">GitHub Issues</h3>
+            <p class="text-[13px] text-[#4d4d4d] dark:text-[#a1a1a1] mb-2 leading-[1.5]">File public bugs and feature requests:</p>
+            <a href="https://github.com" target="_blank" rel="noopener" class="font-mono text-[13px] font-medium text-[#0070f3] dark:text-[#00dfd8] hover:underline">github.com/frameextract</a>
+          </div>
+
+          <!-- Browser Diagnostic Widget -->
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-5 sm:p-6 shadow-stack-1">
+            <div class="font-mono text-[11px] uppercase text-[#888888] dark:text-[#737373] tracking-wider mb-2">Your Environment</div>
+            <div class="space-y-1.5 font-mono text-[11px] text-[#4d4d4d] dark:text-[#a1a1a1]" id="diagnostic-info">
+              <div>WebCodecs: <span id="diag-webcodecs" class="font-bold text-[#0070f3]">Checking...</span></div>
+              <div>OPFS: <span id="diag-opfs" class="font-bold text-[#0070f3]">Checking...</span></div>
+              <div>OffscreenCanvas: <span id="diag-offscreen" class="font-bold text-[#0070f3]">Checking...</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact Form (2-cols) -->
+        <div class="md:col-span-2 rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-8 shadow-stack-2">
+          <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-6">Send us a message</h2>
+
+          <form id="contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block font-sans text-[13px] font-medium text-[#171717] dark:text-[#ededed] mb-1.5">Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  required
+                  placeholder="Your Name"
+                  class="w-full rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] px-3.5 py-2.5 text-[14px] text-[#171717] dark:text-white placeholder-[#888888] focus:border-[#171717] dark:focus:border-white focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="contact-email" class="block font-sans text-[13px] font-medium text-[#171717] dark:text-[#ededed] mb-1.5">Email Address</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] px-3.5 py-2.5 text-[14px] text-[#171717] dark:text-white placeholder-[#888888] focus:border-[#171717] dark:focus:border-white focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-type" class="block font-sans text-[13px] font-medium text-[#171717] dark:text-[#ededed] mb-1.5">Inquiry Type</label>
+              <select
+                id="contact-type"
+                class="w-full rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] px-3.5 py-2.5 text-[14px] text-[#171717] dark:text-white focus:border-[#171717] dark:focus:border-white focus:outline-none"
+              >
+                <option value="feedback">General Feedback</option>
+                <option value="bug">Bug Report / Unplayable Video</option>
+                <option value="feature">Feature Request</option>
+                <option value="security">Security / Privacy</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block font-sans text-[13px] font-medium text-[#171717] dark:text-[#ededed] mb-1.5">Message</label>
+              <textarea
+                id="contact-message"
+                required
+                rows="4"
+                placeholder="Describe your question or issue in detail..."
+                class="w-full rounded-lg border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] px-3.5 py-2.5 text-[14px] text-[#171717] dark:text-white placeholder-[#888888] focus:border-[#171717] dark:focus:border-white focus:outline-none resize-none"
+              ></textarea>
+            </div>
+
+            <div id="contact-feedback" class="hidden rounded-lg bg-[#d3e5ff] dark:bg-[#0070f3]/20 border border-[#0070f3]/40 p-3 text-[13px] text-[#0761d1] dark:text-[#00dfd8]">
+              Thank you! Your message has been sent. We'll be in touch soon.
+            </div>
+
+            <button
+              type="submit"
+              id="contact-submit-btn"
+              class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm transition-transform hover:opacity-90 active:scale-95"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script is:inline>
+  // Browser capability check
+  const wcEl = document.getElementById('diag-webcodecs');
+  const opfsEl = document.getElementById('diag-opfs');
+  const offEl = document.getElementById('diag-offscreen');
+
+  if (wcEl) {
+    wcEl.textContent = typeof VideoDecoder !== 'undefined' ? '✓ Supported' : '✗ Unsupported';
+    wcEl.className = typeof VideoDecoder !== 'undefined' ? 'font-bold text-green-600' : 'font-bold text-red-500';
+  }
+  if (opfsEl) {
+    opfsEl.textContent = (navigator.storage && navigator.storage.getDirectory) ? '✓ Supported' : '✗ Unsupported';
+    opfsEl.className = (navigator.storage && navigator.storage.getDirectory) ? 'font-bold text-green-600' : 'font-bold text-red-500';
+  }
+  if (offEl) {
+    offEl.textContent = typeof OffscreenCanvas !== 'undefined' ? '✓ Supported' : '✗ Unsupported';
+    offEl.className = typeof OffscreenCanvas !== 'undefined' ? 'font-bold text-green-600' : 'font-bold text-red-500';
+  }
+
+  // Contact form submission mockup
+  const form = document.getElementById('contact-form');
+  const feedback = document.getElementById('contact-feedback');
+  const submitBtn = document.getElementById('contact-submit-btn');
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submitBtn) submitBtn.disabled = true;
+      if (feedback) feedback.classList.remove('hidden');
+      form.reset();
+      setTimeout(() => {
+        if (submitBtn) submitBtn.disabled = false;
+      }, 3000);
+    });
+  }
+</script>

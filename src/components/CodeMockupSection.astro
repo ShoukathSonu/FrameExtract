@@ -1,0 +1,70 @@
+---
+---
+
+<section id="code-mockup" class="py-12 sm:py-16 md:py-24 bg-[#171717] text-white border-b border-[#333333]">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
+      
+      <!-- Left Column: Copy -->
+      <div class="lg:col-span-5">
+        <div class="inline-block font-mono text-[11px] sm:text-[12px] uppercase text-[#a1a1a1] tracking-wider mb-2">
+          Engine Internals
+        </div>
+        <h2 class="font-sans text-2xl sm:text-3xl md:text-[36px] font-semibold tracking-[-0.8px] sm:tracking-[-1.28px] text-white mb-3 sm:mb-4">
+          Hardware decoding with strict memory release.
+        </h2>
+        <p class="font-sans text-[13px] sm:text-[15px] leading-[1.6] text-[#a1a1a1] mb-5 sm:mb-6">
+          Every decoded VideoFrame consumes GPU VRAM. Our worker pipeline enforces a strict <code class="font-mono text-[12px] text-[#00dfd8] bg-white/10 px-1.5 py-0.5 rounded">frame.close()</code> lifecycle on every tick, preventing memory leaks and tab freezes.
+        </p>
+
+        <div class="space-y-2.5 sm:space-y-3 font-mono text-[12px] sm:text-[13px] text-[#e0e0e0]">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#00dfd8] text-[10px] sm:text-[11px]">1</span>
+            <span>Chunked 4MB MP4Box container demuxing</span>
+          </div>
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#00dfd8] text-[10px] sm:text-[11px]">2</span>
+            <span>Native VideoDecoder hardware extraction</span>
+          </div>
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#00dfd8] text-[10px] sm:text-[11px]">3</span>
+            <span>Store-mode fflate ZIP streaming pipeline</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Code Editor Mockup (DESIGN.md: code-editor-mockup) -->
+      <div class="lg:col-span-7">
+        <div class="rounded-xl border border-white/15 bg-[#0d1117] p-3.5 sm:p-5 shadow-2xl font-mono text-[11px] sm:text-[13px] leading-[1.5] sm:leading-[1.6] overflow-x-auto text-[#c9d1d9]">
+          <!-- Window Dots -->
+          <div class="flex items-center gap-2 mb-3 sm:mb-4 pb-2.5 sm:pb-3 border-b border-white/10 text-xs text-[#8b949e]">
+            <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#ff5f56]"></span>
+            <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#ffbd2e]"></span>
+            <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#27c93f]"></span>
+            <span class="ml-2 font-mono text-[10px] sm:text-[11px]">webcodecs-decoder.worker.js</span>
+          </div>
+
+          <pre is:raw class="overflow-x-auto"><code><span class="text-[#8b949e]">// WebCodecs hardware decoding loop</span>
+<span class="text-[#ff7b72]">const</span> decoder = <span class="text-[#ff7b72]">new</span> <span class="text-[#79c0ff]">VideoDecoder</span>({
+  <span class="text-[#d2a8ff]">output</span>: (<span class="text-[#ffa657]">frame</span>) =&gt; {
+    <span class="text-[#ff7b72]">try</span> {
+      <span class="text-[#8b949e]">// Draw onto OffscreenCanvas</span>
+      ctx.<span class="text-[#d2a8ff]">drawImage</span>(frame, <span class="text-[#79c0ff]">0</span>, <span class="text-[#79c0ff]">0</span>, targetWidth, targetHeight);
+      
+      <span class="text-[#8b949e]">// Convert &amp; stream directly to fflate ZIP</span>
+      <span class="text-[#ff7b72]">const</span> blob = <span class="text-[#ff7b72]">await</span> canvas.<span class="text-[#d2a8ff]">convertToBlob</span>({ type: <span class="text-[#a5d6ff]">'image/jpeg'</span> });
+      zipStream.<span class="text-[#d2a8ff]">addFrame</span>(filename, blob);
+    } <span class="text-[#ff7b72]">finally</span> {
+      <span class="text-[#8b949e]">// CRITICAL: Immediate GPU memory deallocation</span>
+      frame.<span class="text-[#d2a8ff]">close</span>();
+    }
+  }
+});</code></pre>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

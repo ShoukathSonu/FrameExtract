@@ -1,0 +1,90 @@
+---
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export const faqs: FAQItem[] = [
+  {
+    question: "How to extract frames from video?",
+    answer: "To extract frames from a video online: 1. Drag and drop your video file (MP4, MOV, WEBM, MKV) into the Frames Extractor. 2. Select your extraction mode: choose custom frames per second (FPS), a specific time interval (e.g., every 1s), or all native frames. 3. Choose your image format (PNG for lossless clarity or JPEG for compact size). 4. Click 'Extract Video Frames' to decode stills on your GPU and download all images in an organized ZIP file."
+  },
+  {
+    question: "What are key frames in video editing?",
+    answer: "In video compression and editing, a keyframe (also known as an Intra-frame or I-frame) is a standalone full frame that contains a complete image without referencing other frames. Intermediate frames (P-frames and B-frames) only store the differences between keyframes. Keyframes serve as anchor points for lossless cutting, seeking, and thumbnail generation without requiring re-encoding."
+  },
+  {
+    question: "How to extract frames from video as images?",
+    answer: "You can extract video frames as images by using hardware-accelerated WebCodecs in your browser. Simply select PNG format for high-fidelity lossless image extraction (ideal for graphics and text) or JPEG format with adjustable quality compression (ideal for photo stills and lightweight ZIP downloads). The extractor converts raw decoded video frames into image blobs automatically."
+  },
+  {
+    question: "How to get frames from a video without quality loss?",
+    answer: "PNG encoding preserves the pixels of the rendered still without adding JPEG artifacts. The browser can still apply color conversion during decoding, and changing the output scale resizes the image."
+  },
+  {
+    question: "How to split a video into frames?",
+    answer: "Splitting a video into individual frames is simple: upload your video, set the extraction interval to 'Every Native Frame' (or define a custom FPS like 24 or 30 frames per second), and start the process. The engine splits the video sequence sequentially into numbered image files (e.g., frame_000001.png, frame_000002.png) packaged inside a single ZIP archive."
+  },
+  {
+    question: "Can I extract video frames at a custom frames per second (FPS) rate?",
+    answer: "Yes. In the Frame Extractor settings panel, select the 'Frame Rate (FPS)' mode. You can set the exact rate to 1 FPS, 5 FPS, 10 FPS, or match the video's original frame rate (24, 30, 60 FPS). This is ideal for time-lapse generation, machine learning dataset creation, and frame-by-frame analysis."
+  },
+  {
+    question: "How many frames can I extract without crashing the browser?",
+    answer: "FrameExtract decodes and encodes frames incrementally, but the downloadable ZIP still takes memory. Capacity varies with available RAM, resolution, image format, and browser. For long or high-resolution clips, start with a shorter time range or a lower sampling rate."
+  },
+  {
+    question: "Is there a free online video frame extractor without file upload?",
+    answer: "Yes. FrameExtract processes the video locally without uploading it to a server. There is no server upload cap, but your browser and device still determine which files and export sizes are practical."
+  },
+  {
+    question: "Can I extract frames from MP4, MOV, and WebM videos?",
+    answer: "MP4 and MOV can use WebCodecs when the browser supports their codec. Other playable files may use a browser-based Canvas fallback that samples timestamps rather than exporting each native frame. Codec and export support varies by browser."
+  },
+  {
+    question: "Is it safe to extract frames from private and sensitive videos?",
+    answer: "Yes, 100%. FrameExtract is a pure client-side application. All video demuxing, decoding, trimming, and ZIP creation occurs exclusively inside your browser's local sandbox. No video bytes, image frames, or user metadata are ever sent to external servers or stored in the cloud."
+  }
+];
+---
+
+<section id="faq" class="py-16 md:py-24 border-b border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#0a0a0a] transition-colors duration-200">
+  <div class="mx-auto max-w-[960px] px-6">
+    
+    <!-- Section Header -->
+    <div class="mb-14 text-center">
+      <div class="inline-block font-mono text-[12px] uppercase text-[#888888] dark:text-[#737373] tracking-wider mb-2">
+        Knowledge Base &amp; FAQ
+      </div>
+      <h2 class="font-sans text-3xl md:text-[36px] font-semibold tracking-[-1.28px] text-[#171717] dark:text-white mb-3">
+        Frequently Asked Questions.
+      </h2>
+      <p class="font-sans text-[16px] text-[#4d4d4d] dark:text-[#a1a1a1] max-w-[620px] mx-auto">
+        Learn how to extract frames from video as images, understand video keyframes, and optimize image export settings.
+      </p>
+    </div>
+
+    <!-- FAQ Accordion List -->
+    <div class="space-y-4">
+      {faqs.map((faq, index) => (
+        <details
+          class="group rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-5 shadow-stack-1 transition-all hover:border-[#a1a1a1] dark:hover:border-[#404040] open:shadow-stack-2 open:border-[#171717]/20 dark:open:border-white/20"
+          open={index === 0}
+        >
+          <summary class="flex cursor-pointer items-center justify-between font-sans text-[16px] font-semibold text-[#171717] dark:text-white list-none select-none">
+            <span class="pr-4">{faq.question}</span>
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#fafafa] dark:bg-[#1a1a1a] border border-[#ebebeb] dark:border-[#262626] text-[#171717] dark:text-white transition-transform duration-200 group-open:rotate-180">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </summary>
+          <div class="mt-4 font-sans text-[14px] leading-[1.65] text-[#4d4d4d] dark:text-[#a1a1a1] border-t border-[#ebebeb] dark:border-[#262626] pt-4">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+
+  </div>
+</section>

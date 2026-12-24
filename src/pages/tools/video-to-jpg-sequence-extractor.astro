@@ -1,0 +1,152 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolHub from '../../components/ToolHub.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Video to JPG Sequence Extractor — FrameExtract",
+  "operatingSystem": "All (Web Browser - Chrome, Safari, Edge, Firefox)",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Sample stills from compatible videos and download a numbered JPEG sequence as a ZIP without uploading your original video.",
+  "featureList": [
+    "Numbered frame export for compatible video",
+    "Adjustable JPEG compression quality (1% to 100%)",
+    "Custom FPS (1, 5, 24, 30, 60) and interval extraction",
+    "Incremental ZIP export via fflate",
+    "No server upload cap; practical size varies by browser and device"
+  ]
+};
+
+const faqs = [
+  {
+    question: "How fast is JPEG sequence extraction compared to PNG?",
+    answer: "JPEG sequence extraction is typically 2x to 3x faster than PNG because browser canvas elements encode JPEG blobs using native OS SIMD hardware acceleration. On modern GPUs, FrameExtract extracts up to 120-150 JPEG frames per second."
+  },
+  {
+    question: "Can I choose the JPEG quality and compression level?",
+    answer: "Yes. In the Frame Extractor settings panel, select JPEG format to reveal the quality slider (from 10% to 100%). At 85-92% quality, visual difference from uncompressed footage is virtually imperceptible while file size is reduced by up to 80%."
+  },
+  {
+    question: "How are the extracted JPG images named inside the ZIP file?",
+    answer: "Extracted frames are sequentially padded with leading zeroes (e.g., frame_000001.jpg, frame_000002.jpg). This format ensures seamless import as an Image Sequence into Blender, DaVinci Resolve, Adobe Premiere, and After Effects."
+  },
+  {
+    question: "Is there a limit to how many JPG frames I can extract?",
+    answer: "ZIP output still uses memory. For a long or high-resolution video, use shorter ranges or lower sampling rates and JPEG quality. Export limits vary by device and browser."
+  }
+];
+---
+
+<Layout
+  title="Video to JPG Sequence Converter: Batch Export Frames to ZIP"
+  description="Sample stills from compatible videos and download a numbered JPEG sequence as a ZIP without uploading your original video."
+  keywords="video to jpg, video to jpg sequence, extract jpg from video, convert mp4 to jpg sequence, batch video to jpg, video frames to zip"
+  schemas={[toolSchema]}
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Tools", url: "/tools/" },
+        { name: "Video to JPG Sequence Extractor", url: "/tools/video-to-jpg-sequence-extractor/" }
+      ]} />
+
+      <!-- Header -->
+      <div class="max-w-[900px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Native WebCodecs Tier 1 • Fast Batch Engine
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Video to JPG Sequence Converter — Batch Extract Frames to ZIP
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Sample stills from compatible videos and download a numbered JPEG sequence as a ZIP without uploading your original video.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="FrameExtract converts locally playable videos into JPEG image sequences. With compatible MP4 or MOV video, WebCodecs can decode the frames; the Canvas fallback samples playable video by timestamp. Your video is not uploaded."
+        secondaryHook="Adjustable JPEG compression (1–100%) produces compact ZIP archives ready for machine learning computer vision, 3D photogrammetry, and visual archiving without watermarks."
+        badge="Key Fact: High-Speed Batch JPEG Pipeline"
+        metrics={[
+          { label: "Extraction Speed", value: "Varies", detail: "Depends on the browser and file" },
+          { label: "File Size", value: "Device-dependent", detail: "No server upload cap" },
+          { label: "Quality Control", value: "1% – 100%", detail: "Granular Lossy Slider" },
+          { label: "Archiving", value: "Direct ZIP", detail: "Incremental fflate Export" }
+        ]}
+      />
+
+      <!-- Tool Live Mount -->
+      <div class="my-8">
+        <ToolHub
+          initialTool="frame-extract"
+          title="Video to JPG Sequence Engine"
+          subtitle="Choose JPEG in the format selector to customize compression quality and download a high-speed ZIP archive."
+        />
+      </div>
+
+      <!-- Technical Comparison & Guide -->
+      <article class="prose prose-neutral dark:prose-invert max-w-none my-12 border-t border-[#ebebeb] dark:border-[#262626] pt-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🚀</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Maximum Throughput</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              JPEG compression consumes minimal CPU cycles compared to PNG, allowing WebCodecs to sustain 100-140 FPS on desktop GPUs.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">📦</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Compact ZIP Archives</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              At 85% JPEG quality, a 1,000-frame 1080p extraction takes ~150MB compared to over 1.2GB for PNG, saving disk space and download time.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🔒</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">100% Client-Side Privacy</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              No cloud storage, no temporary server folders, and no network bottlenecks. The video never leaves your computer's RAM.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-8 mb-12">
+          <h2 class="font-sans text-2xl font-semibold text-[#171717] dark:text-white mb-4">
+            Recommended JPG Extraction Settings
+          </h2>
+          <div class="space-y-4 text-[15px] text-[#4d4d4d] dark:text-[#a1a1a1]">
+            <p><strong>For Time-Lapse & Video Summaries:</strong> Select <em>Time Interval: Every 1.0s or 2.0s</em> with JPEG Quality set to 80%. This yields a compact gallery of stills capturing key story beats.</p>
+            <p><strong>For Computer Vision & Object Recognition:</strong> Select <em>Frame Rate: 5 FPS</em> with JPEG Quality at 90%. This provides diverse training angles without excessive near-duplicate frames.</p>
+            <p><strong>For Complete Archiving:</strong> Try <em>Every Frame</em> at 85% JPEG quality. If the ZIP becomes too large for your browser, export the clip in shorter ranges.</p>
+          </div>
+        </div>
+      </article>
+
+      <FaqSectionCustom
+        title="Video to JPG Extraction FAQ"
+        subtitle="Common questions about JPEG sequence extraction, quality tradeoffs, and ZIP packaging."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

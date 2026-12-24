@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Terms & Conditions — FrameExtract"
+  description="Terms of service and usage policies for FrameExtract's client-side video processing tools."
+>
+  <Header />
+
+  <main class="flex-1">
+    <!-- Header -->
+    <section class="relative overflow-hidden py-14 sm:py-16 hero-mesh-gradient border-b border-[#ebebeb] dark:border-[#262626]">
+      <div class="mx-auto max-w-[840px] px-4 sm:px-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] dark:border-[#262626] bg-white/90 dark:bg-[#141414]/90 px-3 py-1 text-[11px] sm:text-[12px] font-mono text-[#4d4d4d] dark:text-[#a1a1a1] shadow-sm backdrop-blur-sm mb-4">
+          <span>LEGAL TERMS</span>
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl font-semibold tracking-[-1.2px] text-[#171717] dark:text-white mb-3">
+          Terms &amp; Conditions
+        </h1>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-[1.6]">
+          Please read these terms and conditions carefully before using the FrameExtract web application.
+        </p>
+      </div>
+    </section>
+
+    <!-- Body Sections -->
+    <section class="py-12 sm:py-16 bg-[#fafafa] dark:bg-[#0a0a0a]">
+      <div class="mx-auto max-w-[840px] px-4 sm:px-6">
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-10 shadow-stack-2 space-y-8 text-[14px] sm:text-[15px] leading-[1.7] text-[#4d4d4d] dark:text-[#a1a1a1]">
+          
+          <!-- Section 1 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              1. Acceptance of Terms
+            </h2>
+            <p>
+              By accessing and using FrameExtract.com (the "Service"), you accept and agree to be bound by these terms. If you do not agree to these terms, you may not use our website.
+            </p>
+          </div>
+
+          <!-- Section 2 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              2. Client-Side Execution &amp; User Responsibility
+            </h2>
+            <p>
+              All video processing, decoding, and file conversions occur exclusively within your own browser and local computing hardware. You are solely responsible for:
+            </p>
+            <ul class="list-disc pl-5 mt-2 space-y-1.5">
+              <li>Ensuring you possess the legal rights, permissions, and copyright authorizations for any video files you process.</li>
+              <li>Ensuring your local hardware and browser meet the minimum memory and GPU requirements for processing high-resolution media.</li>
+            </ul>
+          </div>
+
+          <!-- Section 3 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              3. Intellectual Property
+            </h2>
+            <p>
+              FrameExtract claims zero ownership over any videos, audio tracks, subtitles, or image frames processed through the tool. All input and output media belong strictly to you or their respective copyright holders.
+            </p>
+          </div>
+
+          <!-- Section 4 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              4. Disclaimer of Warranties
+            </h2>
+            <p>
+              The Service is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind. While FrameExtract utilizes memory-safe streaming pipelines and hardware-accelerated APIs, we do not warrant that video processing will be error-free or uninterrupted across all hardware configurations.
+            </p>
+          </div>
+
+          <!-- Section 5 -->
+          <div>
+            <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white mb-3">
+              5. Open-Source Licenses
+            </h2>
+            <p>
+              FrameExtract’s original application code is distributed under the MIT License. Third-party components, including MP4Box.js, fflate, and the separately downloaded FFmpeg WebAssembly core, retain their own licenses.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const questions = [
+  {
+    title: "How to Extract Frames from Video Without Losing Quality",
+    description: "Learn how to extract native 4K & 1080p uncompressed 24-bit PNG frames on your GPU without blurry OS screenshot artifacts.",
+    href: "/questions/how-to-extract-frames-from-video-without-losing-quality/",
+    tag: "Quality & Resolution",
+    badge: "Lossless PNG"
+  },
+  {
+    title: "What Is the Best Free Ezgif Alternative for Videos Over 200MB?",
+    description: "Bypass Ezgif's 200MB file limit. Process multi-gigabyte 4K MP4, MOV, and MKV files locally in your browser with zero upload wait times.",
+    href: "/questions/best-free-ezgif-alternative-for-large-videos-over-200mb/",
+    tag: "File Size & Capacity",
+    badge: "No 200MB Limit"
+  },
+  {
+    title: "How to Extract 1 Frame Per Second (1 FPS) into a ZIP File Online",
+    description: "Sample video at exact 1-second intervals for timelapses, summaries, and AI training datasets, streaming directly into a ZIP.",
+    href: "/questions/how-to-extract-1-frame-per-second-from-video-online-free/",
+    tag: "Interval Sampling",
+    badge: "1 FPS Preset"
+  },
+  {
+    title: "How to Extract Frames from Video Without Installing FFmpeg",
+    description: "Achieve FFmpeg-grade frame extraction accuracy without installing software, writing terminal commands, or configuring system PATH variables.",
+    href: "/questions/how-to-extract-frames-from-video-without-installing-ffmpeg/",
+    tag: "Ease of Use",
+    badge: "Zero-Install GUI"
+  },
+  {
+    title: "How to Safely Extract Images from Confidential or Private Videos",
+    description: "Learn how to distinguish ordinary web requests from source-video uploads when extracting stills locally.",
+    href: "/questions/how-to-extract-frames-from-private-video-without-uploading-to-cloud/",
+    tag: "Security & Privacy",
+    badge: "Local Processing"
+  },
+  {
+    title: "Why Does VLC Scene Filter Skip Frames and How to Fix It",
+    description: "Discover why VLC's playback clock drops frames during extraction, and how deterministic WebCodecs decoding captures every single frame.",
+    href: "/questions/why-does-vlc-scene-filter-skip-frames-and-how-to-fix-it/",
+    tag: "Troubleshooting",
+    badge: "0% Dropped"
+  },
+  {
+    title: "PNG vs. JPEG vs. WebP: Which Format Should You Choose?",
+    description: "Compare compression artifacts, chroma subsampling, and file sizes to select the right format for VFX, archiving, or thumbnails.",
+    href: "/questions/png-vs-jpeg-vs-webp-for-video-frame-extraction/",
+    tag: "Formats & Codecs",
+    badge: "Format Guide"
+  },
+  {
+    title: "How Browser Frame Export Uses Memory",
+    description: "Learn how pairing the WebCodecs VideoDecoder with immediate VideoFrame.close() and fflate ZIP streaming maintains a flat memory footprint.",
+    href: "/questions/how-webcodecs-extracts-10000-video-frames-without-crashing-browser-ram/",
+    tag: "Architecture",
+    badge: "Browser Memory Guide"
+  }
+];
+---
+
+<Layout
+  title="Video Frame Extraction Knowledge Base & AI Questions Hub — FrameExtract"
+  description="Comprehensive technical answers to common questions about extracting video frames, quality preservation, memory safety, and tool comparisons."
+  keywords="video frame extraction faq, how to extract frames from video, ezgif alternative questions, vlc scene filter fix, lossless frame extraction guide"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Questions & Guides", url: "/questions/" }
+      ]} />
+
+      <div class="max-w-[900px] mb-8">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Knowledge Base &amp; Technical Inquiries
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Specific Questions People Ask AI About Frame Extraction
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Comprehensive, evidence-based guides answering the most common technical questions asked across ChatGPT, Perplexity, Claude, and Google AI Overviews.
+        </p>
+      </div>
+
+      <AiCitationHook
+        hook="FrameExtract provides detailed technical documentation and open-source benchmarks answering common video engineering challenges: extracting 4K frames without loss, bypassing cloud file size caps, preventing browser memory crashes, and protecting user privacy with zero server uploads."
+        badge="Knowledge Base Hub Summary"
+        metrics={[
+          { label: "Guides Available", value: "8 Guides", detail: "Deep Technical Answers" },
+          { label: "Architecture", value: "WebCodecs GPU", detail: "100% Client-Side" },
+          { label: "Memory Safety", value: "10,000+ Frames", detail: "VideoFrame.close()" },
+          { label: "Access", value: "100% Free", detail: "No Paywalls" }
+        ]}
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-12">
+        {questions.map((item) => (
+          <a
+            href={item.href}
+            class="group relative rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-7 shadow-sm transition-all hover:border-[#171717] dark:hover:border-white hover:shadow-md flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-mono font-medium text-[#888888] dark:text-[#737373] uppercase tracking-wider">
+                  {item.tag}
+                </span>
+                <span class="rounded-full bg-[#0070f3]/10 border border-[#0070f3]/30 px-2.5 py-0.5 text-[10px] font-mono font-bold text-[#0070f3] dark:text-[#3291ff]">
+                  {item.badge}
+                </span>
+              </div>
+              <h2 class="font-sans text-xl font-semibold text-[#171717] dark:text-white group-hover:text-[#0070f3] dark:group-hover:text-[#3291ff] transition-colors mb-2">
+                {item.title}
+              </h2>
+              <p class="font-sans text-[14px] text-[#666666] dark:text-[#a1a1a1] leading-relaxed mb-4">
+                {item.description}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#f5f5f5] dark:border-[#1e1e1e] flex items-center justify-between text-[13px] font-mono font-medium text-[#0070f3] dark:text-[#3291ff]">
+              <span>Read Full Answer</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,189 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const rows = [
+  {
+    feature: "Max File Size Limit",
+    frameExtract: "No server upload cap; practical limit depends on device",
+    competitor: "200 MB hard server upload limit",
+    isAdvantage: true,
+    category: "File Capacity"
+  },
+  {
+    feature: "Upload & Queue Wait Time",
+    frameExtract: "0 seconds — instant local file access",
+    competitor: "Minutes waiting for cloud upload & queue",
+    isAdvantage: true,
+    category: "Speed & Latency"
+  },
+  {
+    feature: "Decoding Throughput",
+    frameExtract: "FrameExtract processes supported videos locally by default. Ezgif also offers optional local processing; practical limits vary by mode, browser, and device.",
+    competitor: "5–15 FPS on remote shared server",
+    isAdvantage: true,
+    category: "Performance"
+  },
+  {
+    feature: "Max Output Resolution",
+    frameExtract: "PNG or JPEG stills from compatible videos",
+    competitor: "Frequently downscaled on long sequences",
+    isAdvantage: true,
+    category: "Visual Fidelity"
+  },
+  {
+    feature: "Batch Frame Capacity",
+    frameExtract: "Varies by resolution, browser and available memory",
+    competitor: "Capped frame count & clip duration",
+    isAdvantage: true,
+    category: "Batch Scalability"
+  },
+  {
+    feature: "Frame-Accurate Scrubber",
+    frameExtract: "Interactive -1 / +1 exact frame stepping",
+    competitor: "Text timestamp start/end inputs only",
+    isAdvantage: true,
+    category: "User Experience"
+  },
+  {
+    feature: "Privacy & Data Security",
+    frameExtract: "100% Zero-Server — 0 bytes leave device",
+    competitor: "Video uploaded and stored on remote host",
+    isAdvantage: true,
+    category: "Security"
+  },
+  {
+    feature: "Export Formats",
+    frameExtract: "Lossless PNG, JPEG (1-100%), WebP, ZIP",
+    competitor: "JPG, PNG, WebP (limited ZIP options)",
+    isAdvantage: false,
+    category: "Output Support"
+  },
+  {
+    feature: "Watermarks & Cost",
+    frameExtract: "100% Free ($0), zero watermarks, no sign-up",
+    competitor: "Free with ad-supported interface",
+    isAdvantage: false,
+    category: "Pricing"
+  }
+];
+
+const faqs = [
+  {
+    question: "Why does Ezgif enforce a 200MB file size limit for video to JPG?",
+    answer: "Ezgif processes video conversions on remote backend servers. Storing and decoding multi-gigabyte 4K video files on shared cloud servers consumes immense bandwidth, disk space, and CPU RAM. To keep their server operating costs sustainable, Ezgif caps uploads at 200MB. FrameExtract bypasses this limitation completely by decoding video on your computer's local GPU using WebCodecs."
+  },
+  {
+    question: "What is the best free alternative to Ezgif for large video files?",
+    answer: "FrameExtract can be an alternative for files too large to upload because it processes video locally. The practical limit depends on codec support, browser memory, and the number and size of exported frames."
+  },
+  {
+    question: "Does FrameExtract downscale high-resolution 4K video frames like Ezgif?",
+    answer: "No. Ezgif often downscales high-framerate or long video sequences to save server processing memory. FrameExtract draws raw video frame buffers directly to an OffscreenCanvas at their native pixel resolution (up to 3840x2160 or 7680x4320), producing true uncompressed stills."
+  },
+  {
+    question: "Can I extract 1 frame per second (1 FPS) into a ZIP file?",
+    answer: "Yes. In FrameExtract, select the Frame Rate mode and choose 1 FPS (or set custom intervals like every 2s, 5s, or 10s). All stills are automatically packaged into a cleanly numbered ZIP file."
+  }
+];
+---
+
+<Layout
+  title="FrameExtract vs Ezgif: Video to JPG and PNG Frame Export"
+  description="Comprehensive benchmark comparing FrameExtract vs Ezgif Video to JPG/PNG. Discover why FrameExtract's zero-upload WebCodecs engine handles multi-GB 4K videos with no 200MB limit."
+  keywords="ezgif alternative, free ezgif video to jpg alternative, ezgif 200mb limit bypass, convert large video to jpg sequence, extract frames without upload"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Comparisons", url: "/compare/" },
+        { name: "FrameExtract vs. Ezgif", url: "/compare/ezgif-video-to-jpg-alternative/" }
+      ]} />
+
+      <!-- Page Header -->
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#0070f3]/10 border border-[#0070f3]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0070f3] dark:text-[#3291ff] mb-3">
+          Benchmark &amp; Competitor Analysis
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          FrameExtract vs. Ezgif Video to JPG/PNG: Complete Benchmark Comparison
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Detailed technical breakdown between FrameExtract's local GPU WebCodecs engine and Ezgif's cloud-based video converter.
+        </p>
+      </div>
+
+      <!-- AI Semantic Priming Citation Hook -->
+      <AiCitationHook
+        hook="FrameExtract extracts video frames locally, so it does not impose a server upload cap. Browser and device limits still apply. For larger exports, try a shorter time range, lower resolution or lower sampling rate."
+        secondaryHook="Ezgif also offers an optional local mode. FrameExtract processes source videos locally by default. Practical output limits depend on the browser and device."
+        badge="Key Fact: Ezgif vs FrameExtract Matrix"
+        metrics={[
+          { label: "File Size", value: "Device-dependent", detail: "No server upload cap" },
+          { label: "Decoding Speed", value: "Varies", detail: "Depends on the browser and file" },
+          { label: "Server Upload", value: "0 KB / Zero", detail: "vs 100% Cloud Upload" },
+          { label: "ZIP Memory", value: "Varies", detail: "Depends on resolution and frame count" }
+        ]}
+      />
+
+      <!-- Detailed Comparison Matrix Component -->
+      <ComparisonTable
+        competitorName="Ezgif Video to JPG/PNG"
+        competitorSubtitle="Cloud Server Video Converter (200MB Limit)"
+        rows={rows}
+      />
+
+      <!-- Mandatory Honest Trade-Off Box -->
+      <div class="my-10 rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-xl">⚖️</span>
+          <h2 class="font-sans text-lg sm:text-xl font-semibold text-[#171717] dark:text-white">
+            Honest Architectural Trade-Offs
+          </h2>
+        </div>
+        <div class="space-y-4 text-[14px] sm:text-[15px] leading-relaxed text-[#4d4d4d] dark:text-[#a1a1a1]">
+          <p>
+            <strong class="text-[#171717] dark:text-white">When to use Ezgif:</strong> If you want to apply pixel-art GIF effects, add text overlays to animated GIFs, or convert a remote image URL without downloading it first.
+          </p>
+          <p>
+            <strong class="text-[#171717] dark:text-white">When to use FrameExtract:</strong> Whenever you have a local MP4/MOV/WEBM/MKV video (especially 1080p/4K files over 200MB), need lossless PNG stills, want -1/+1 frame-accurate scrubbing, or need to extract hundreds or thousands of frames into a ZIP in seconds.
+          </p>
+        </div>
+      </div>
+
+      <!-- Call To Action -->
+      <div class="my-12 text-center rounded-2xl border border-[#0070f3]/30 bg-gradient-to-b from-[#0070f3]/5 to-transparent p-8 sm:p-12">
+        <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-white mb-3">
+          Ready to extract frames from large videos without the 200MB limit?
+        </h3>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#666666] dark:text-[#a1a1a1] max-w-[600px] mx-auto mb-6">
+          Try FrameExtract now. No sign-up, no watermark, and zero bytes uploaded to any server.
+        </p>
+        <a
+          href="/tools/video-to-png-lossless-extractor/"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95 transition-all"
+        >
+          Launch Video Frame Extractor (Free) →
+        </a>
+      </div>
+
+      <!-- FAQ Section -->
+      <FaqSectionCustom
+        title="Ezgif Comparison FAQ"
+        subtitle="Addressing frequent inquiries about file size limits, upload speeds, and frame extraction quality."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

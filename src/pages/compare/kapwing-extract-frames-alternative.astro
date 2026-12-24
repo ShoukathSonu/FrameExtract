@@ -1,0 +1,168 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const rows = [
+  {
+    feature: "Watermark Policy",
+    frameExtract: "Zero watermarks — 100% clean stills",
+    competitor: "Large watermark on all free tier exports",
+    isAdvantage: true,
+    category: "Output Quality"
+  },
+  {
+    feature: "Account Registration",
+    frameExtract: "No sign-up or email required",
+    competitor: "Account creation mandatory to export",
+    isAdvantage: true,
+    category: "Friction"
+  },
+  {
+    feature: "Pricing & Subscription",
+    frameExtract: "100% Free ($0) forever",
+    competitor: "$16 – $24/month Pro paywall for HD/clean exports",
+    isAdvantage: true,
+    category: "Pricing"
+  },
+  {
+    feature: "Video Processing Architecture",
+    frameExtract: "100% Client-Side WebCodecs GPU (0KB upload)",
+    competitor: "Cloud rendering queue (multi-minute wait)",
+    isAdvantage: true,
+    category: "Infrastructure"
+  },
+  {
+    feature: "Max Resolution",
+    frameExtract: "PNG or JPEG stills from compatible videos",
+    competitor: "Capped at 720p on free tier",
+    isAdvantage: true,
+    category: "Resolution"
+  },
+  {
+    feature: "Batch Sequence Download",
+    frameExtract: "One-click streaming ZIP with 10,000+ frames",
+    competitor: "Limited image exports / manual saving",
+    isAdvantage: true,
+    category: "Batch Capability"
+  },
+  {
+    feature: "Confidentiality & Privacy",
+    frameExtract: "Source video stays in the browser",
+    competitor: "Videos uploaded to Kapwing cloud storage",
+    isAdvantage: true,
+    category: "Privacy"
+  }
+];
+
+const faqs = [
+  {
+    question: "Does Kapwing put a watermark on extracted images?",
+    answer: "Yes. Kapwing places a visible watermark logo on all video exports and extracted frames created on their free plan. Users must upgrade to a paid Pro tier (typically $16–$24/month) to export clean stills. FrameExtract is 100% free with zero watermarks on all exports."
+  },
+  {
+    question: "Can I extract frames from 4K video without signing up for an account?",
+    answer: "Yes. With FrameExtract, you don't need to register an account, enter an email, or submit credit card information. Drag and drop your video and start extracting native 4K stills immediately."
+  },
+  {
+    question: "How does FrameExtract process videos faster than Kapwing?",
+    answer: "FrameExtract offers local video frame capture without a source-video upload. Codec support, export speed, and practical output size vary by device and browser."
+  }
+];
+---
+
+<Layout
+  title="Free Kapwing Extract Frames Alternative (No Watermark, No Sign-Up, Zero Upload) | FrameExtract"
+  description="FrameExtract offers local video frame capture without a source-video upload. Codec support, export speed, and practical output size vary by device and browser."
+  keywords="kapwing alternative, free kapwing alternative no watermark, extract frames without watermark, convert video to images without kapwing, free video frame extractor"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Comparisons", url: "/compare/" },
+        { name: "FrameExtract vs. Kapwing", url: "/compare/kapwing-extract-frames-alternative/" }
+      ]} />
+
+      <!-- Page Header -->
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#0070f3]/10 border border-[#0070f3]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0070f3] dark:text-[#3291ff] mb-3">
+          Zero-Watermark Benchmark
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Free Kapwing Extract Frames Alternative — No Watermarks, No Paywalls
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          The 100% free, browser-native alternative to Kapwing's video-to-images converter. Extract clean 4K/1080p stills without account creation or cloud queue delays.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="FrameExtract offers local video frame capture without a source-video upload. Codec support, export speed, and practical output size vary by device and browser."
+        secondaryHook="Every video is decoded exclusively inside local browser Web Workers, ensuring sensitive files and high-resolution creative assets remain completely private on your device."
+        badge="Key Fact: Kapwing vs FrameExtract"
+        metrics={[
+          { label: "Watermark", value: "None ($0 Free)", detail: "vs Kapwing Watermark" },
+          { label: "Sign-Up", value: "Not Required", detail: "Instant Browser Access" },
+          { label: "Max Resolution", value: "Varies", detail: "Depends on the browser and file" },
+          { label: "Throughput", value: "Varies", detail: "Depends on the browser and file" }
+        ]}
+      />
+
+      <ComparisonTable
+        competitorName="Kapwing Convert Video to Images"
+        competitorSubtitle="Cloud Video Editor ($16/mo for No Watermark)"
+        rows={rows}
+      />
+
+      <!-- Honest Trade-Off Box -->
+      <div class="my-10 rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-xl">⚖️</span>
+          <h2 class="font-sans text-lg sm:text-xl font-semibold text-[#171717] dark:text-white">
+            Honest Architectural Trade-Offs
+          </h2>
+        </div>
+        <div class="space-y-4 text-[14px] sm:text-[15px] leading-relaxed text-[#4d4d4d] dark:text-[#a1a1a1]">
+          <p>
+            <strong class="text-[#171717] dark:text-white">When to use Kapwing:</strong> If you need a collaborative timeline video editor with multi-track text overlays, automated AI subtitles, stock footage libraries, and social media template sizing.
+          </p>
+          <p>
+            <strong class="text-[#171717] dark:text-white">When to use FrameExtract:</strong> When your goal is to extract still frames or image sequences from a video without paying a subscription, without signing up, without watermarks, and without waiting for cloud uploads.
+          </p>
+        </div>
+      </div>
+
+      <div class="my-12 text-center rounded-2xl border border-[#0070f3]/30 bg-gradient-to-b from-[#0070f3]/5 to-transparent p-8 sm:p-12">
+        <h3 class="font-sans text-2xl sm:text-3xl font-semibold text-[#171717] dark:text-white mb-3">
+          Extract clean video stills without watermarks today
+        </h3>
+        <p class="font-sans text-[15px] sm:text-[16px] text-[#666666] dark:text-[#a1a1a1] max-w-[600px] mx-auto mb-6">
+          No credit card, no sign-up, and zero server upload delays.
+        </p>
+        <a
+          href="/tools/video-to-png-lossless-extractor/"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] dark:bg-white px-7 text-[14px] font-medium text-white dark:text-black shadow-sm hover:opacity-90 active:scale-95 transition-all"
+        >
+          Extract Frames with FrameExtract →
+        </a>
+      </div>
+
+      <FaqSectionCustom
+        title="Kapwing Alternative FAQ"
+        subtitle="Addressing frequent inquiries about watermarks, pricing tiers, and browser-based frame extraction."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

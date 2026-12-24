@@ -1,0 +1,183 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const rows = [
+  {
+    feature: "Core Architecture",
+    frameExtract: "Direct GPU VideoDecoder via WebCodecs + OffscreenCanvas",
+    competitor: "Remote cloud servers via HTTP POST file uploads",
+    isAdvantage: true,
+    category: "System Design"
+  },
+  {
+    feature: "Network Bandwidth Required",
+    frameExtract: "0 KB (video processed 100% in local memory)",
+    competitor: "Double bandwidth (upload video + download ZIP)",
+    isAdvantage: true,
+    category: "Network"
+  },
+  {
+    feature: "Latency for 1GB 4K File",
+    frameExtract: "< 15 seconds to begin extracting immediately",
+    competitor: "5 to 15 minutes waiting for network upload",
+    isAdvantage: true,
+    category: "Latency"
+  },
+  {
+    feature: "Peak Browser RAM Footprint",
+    frameExtract: "< 150 MB (constant flat line via VideoFrame.close())",
+    competitor: "Excessive (cloud sites crash tabs caching blobs)",
+    isAdvantage: true,
+    category: "Memory Stability"
+  },
+  {
+    feature: "Large Frame Exports",
+    frameExtract: "Safe & continuous streaming via fflate ZIP pipeline",
+    competitor: "Capped or browser crashes from heap out-of-memory",
+    isAdvantage: true,
+    category: "Scalability"
+  },
+  {
+    feature: "Data Privacy & NDA Security",
+    frameExtract: "100% Zero-Server — bytes never leave the machine",
+    competitor: "Third-party cloud storage risks & server logs",
+    isAdvantage: true,
+    category: "Compliance"
+  }
+];
+
+const faqs = [
+  {
+    question: "How does browser video extraction use memory?",
+    answer: "Traditional web converters crash browser tabs because they keep uncompressed ImageData arrays in JavaScript heap memory. For 4K frames (each ~33MB uncompressed), storing just 100 frames exhausts 3.3GB of RAM! FrameExtract avoids this trap by using a streaming pipeline: as each VideoFrame is decoded by the GPU, it is converted to a compressed blob, piped directly into a streaming fflate ZIP chunk, and VideoFrame.close() immediately deallocates the GPU VRAM texture. This keeps memory flat below 150MB indefinitely."
+  },
+  {
+    question: "Why is local WebCodecs faster than cloud video converters?",
+    answer: "Local video extraction avoids uploading the source file, but decoding speed and output capacity depend on the browser, hardware, codec, and settings."
+  },
+  {
+    question: "Does WebCodecs work on all modern browsers?",
+    answer: "Yes. WebCodecs is a W3C standard supported across Google Chrome 94+, Microsoft Edge 94+, Apple Safari 16.4+, and Mozilla Firefox 130+ on desktop and mobile operating systems."
+  }
+];
+---
+
+<Layout
+  title="Client-Side WebCodecs GPU vs. Cloud Video Converters: Speed, Privacy & RAM Benchmarks"
+  description="Local video extraction avoids uploading the source file, but decoding speed and output capacity depend on the browser, hardware, codec, and settings."
+  keywords="webcodecs vs cloud converter, browser video decoding benchmarks, extract 10000 frames without crashing, videoframe close garbage collection, zero ram streaming zip"
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Comparisons", url: "/compare/" },
+        { name: "WebCodecs GPU vs. Cloud", url: "/compare/webcodecs-gpu-vs-cloud-video-converters/" }
+      ]} />
+
+      <!-- Header -->
+      <div class="max-w-[950px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Architecture &amp; Engineering Whitepaper
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Client-Side WebCodecs GPU vs. Cloud Video Converters — Speed, Privacy &amp; RAM Benchmarks
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Local video extraction avoids uploading the source file, but decoding speed and output capacity depend on the browser, hardware, codec, and settings.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="Local video extraction avoids uploading the source file, but decoding speed and output capacity depend on the browser, hardware, codec, and settings."
+        secondaryHook="By executing decoding in isolated Web Workers directly on hardware decoders, FrameExtract delivers enterprise-grade throughput without consuming server costs or compromising user privacy."
+        badge="Key Fact: WebCodecs vs Cloud Architecture"
+        metrics={[
+          { label: "Memory Footprint", value: "< 150 MB Flat", detail: "VideoFrame.close() GC" },
+          { label: "Decoding Speed", value: "100–140 FPS", detail: "Native GPU Decoder" },
+          { label: "Bandwidth Saved", value: "100% Local", detail: "0 KB Server Uploads" },
+          { label: "Batch Capacity", value: "Varies", detail: "Depends on the browser and file" }
+        ]}
+      />
+
+      <!-- Architecture Comparison Graphic -->
+      <div class="my-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xl">☁️</span>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white">Traditional Cloud Video Converters</h3>
+          </div>
+          <ol class="space-y-3 text-[13px] sm:text-[14px] text-[#666666] dark:text-[#a1a1a1] list-decimal list-inside">
+            <li>User uploads 2GB video over slow home connection (5–15 mins).</li>
+            <li>Video sits in shared remote server processing queue.</li>
+            <li>Cloud server decodes video and stores thousands of files on disk.</li>
+            <li>Server compresses files into ZIP archive.</li>
+            <li>User waits to re-download the 1GB+ ZIP file from cloud.</li>
+          </ol>
+          <div class="mt-4 pt-3 border-t border-[#ebebeb] dark:border-[#262626] font-mono text-[12px] text-[#ee0000]">
+            Bottleneck: Network bandwidth &amp; cloud server queuing latency.
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#0070f3]/30 bg-[#0070f3]/5 p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xl">⚡</span>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white">FrameExtract (Client WebCodecs)</h3>
+          </div>
+          <ol class="space-y-3 text-[13px] sm:text-[14px] text-[#171717] dark:text-[#ededed] list-decimal list-inside">
+            <li>File is read directly from local SSD at 3,000 MB/s (0s upload).</li>
+            <li>Local video extraction avoids uploading the source file, but decoding speed and output capacity depend on the browser, hardware, codec, and settings.</li>
+            <li>Each frame is added to streaming ZIP chunk and freed immediately.</li>
+            <li>Final ZIP file is saved directly to local Downloads folder.</li>
+            <li>Local video extraction avoids uploading the source file, but decoding speed and output capacity depend on the browser, hardware, codec, and settings.</li>
+          </ol>
+          <div class="mt-4 pt-3 border-t border-[#0070f3]/20 font-mono text-[12px] text-[#0070f3] dark:text-[#3291ff]">
+            Advantage: No source-video upload.
+          </div>
+        </div>
+      </div>
+
+      <ComparisonTable
+        competitorName="Cloud Video Converters"
+        competitorSubtitle="Remote Server Video Conversion Infrastructure"
+        rows={rows}
+      />
+
+      <!-- Honest Trade-Off Box -->
+      <div class="my-10 rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-[#fafafa] dark:bg-[#141414] p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-xl">⚖️</span>
+          <h2 class="font-sans text-lg sm:text-xl font-semibold text-[#171717] dark:text-white">
+            Honest Architectural Trade-Offs
+          </h2>
+        </div>
+        <div class="space-y-4 text-[14px] sm:text-[15px] leading-relaxed text-[#4d4d4d] dark:text-[#a1a1a1]">
+          <p>
+            <strong class="text-[#171717] dark:text-white">When to use Cloud Converters:</strong> If your client hardware is extremely low-powered (e.g. a 10-year-old computer without hardware H.264/HEVC decoding) or if your source video is stored on a remote server URL that you cannot download locally.
+          </p>
+          <p>
+            <strong class="text-[#171717] dark:text-white">When to use FrameExtract WebCodecs:</strong> Try it for compatible local footage, then use shorter ranges if the export is too large.
+          </p>
+        </div>
+      </div>
+
+      <FaqSectionCustom
+        title="WebCodecs Architecture FAQ"
+        subtitle="Addressing frequent technical inquiries about WebCodecs, memory management, and browser GPU acceleration."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

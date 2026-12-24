@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import ToolHub from '../components/ToolHub.astro';
+import HowToExtract from '../components/HowToExtract.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import CodeMockupSection from '../components/CodeMockupSection.astro';
+import FAQSection from '../components/FAQSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Ad Free Video Frame Extractor"
+  description="Ad-free online video frame extractor. Extract frames from video (MP4, MOV, WEBM) to high-quality PNG or JPEG images by FPS, intervals, or timestamps. 100% private."
+  keywords="ad free video frame extractor, video frame extractor, frame extractor, extract frames from video, frame extractor from video, extract frames, frame extraction, extract frame, frame extract, video to frames, extract images from video, video frames per second, video to png, video to jpeg, split video into frames"
+>
+  <Header />
+  <main class="flex-1">
+    <ToolHub
+      isH1={true}
+      showFrameShortcuts={true}
+      title="Extract frames from video without uploading"
+      className="pt-20 sm:pt-24 md:pt-28"
+    />
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <a class="checker-link" href="/tools/missing-frame-checker/">
+        <span>Check a numbered frame sequence</span>
+        <span class="checker-link-action">Missing Frame Checker <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+    <HowToExtract />
+    <FeatureGrid />
+    <CodeMockupSection />
+    <FAQSection />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .checker-link{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:14px 0;border-block-end:1px solid #ebebeb;font-size:.9rem;font-weight:600;min-height:44px}
+  :global(.dark) .checker-link{border-color:#262626}
+  .checker-link-action{text-decoration:underline;text-underline-offset:4px}
+  .checker-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>

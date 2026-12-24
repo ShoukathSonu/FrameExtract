@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Vercel Design System Colors (DESIGN.md) */
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  --color-ink: #171717;
+  --color-body: #4d4d4d;
+  --color-mute: #888888;
+  --color-hairline: #ebebeb;
+  --color-hairline-strong: #a1a1a1;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #fafafa;
+  --color-canvas-soft-2: #f5f5f5;
+  --color-link: #0070f3;
+  --color-link-deep: #0761d1;
+  --color-link-bg-soft: #d3e5ff;
+  --color-violet: #7928ca;
+  --color-violet-soft: #d8ccf1;
+  --color-violet-deep: #4c2889;
+  --color-cyan: #50e3c2;
+  --color-cyan-soft: #aaffec;
+  --color-cyan-deep: #29bc9b;
+  --color-highlight-pink: #ff0080;
+  --color-highlight-magenta: #eb367f;
+  
+  /* Tri-stop signature gradients */
+  --color-gradient-develop-start: #007cf0;
+  --color-gradient-develop-end: #00dfd8;
+  --color-gradient-preview-start: #7928ca;
+  --color-gradient-preview-end: #ff0080;
+  --color-gradient-ship-start: #ff4d4d;
+  --color-gradient-ship-end: #f9cb28;
+
+  /* Typography */
+  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radii Scale */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill-sm: 64px;
+  --radius-pill: 100px;
+}
+
+/* Base Variables */
+:root {
+  --bg-page: #fafafa;
+  --bg-card: #ffffff;
+  --bg-subtle: #f5f5f5;
+  --border-color: #ebebeb;
+  --border-strong: #a1a1a1;
+  --text-main: #171717;
+  --text-sub: #4d4d4d;
+  --text-muted: #888888;
+}
+
+html.dark {
+  --bg-page: #0a0a0a;
+  --bg-card: #121212;
+  --bg-subtle: #1a1a1a;
+  --border-color: #262626;
+  --border-strong: #404040;
+  --text-main: #ededed;
+  --text-sub: #a1a1a1;
+  --text-muted: #737373;
+  color-scheme: dark;
+}
+
+/* Custom Base Layer */
+@layer base {
+  html, body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: #171717;
+    color: #f2f2f2;
+  }
+
+  html.dark ::selection {
+    background-color: #ffffff;
+    color: #000000;
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Atmospheric Multi-color Mesh Gradient */
+.hero-mesh-gradient {
+  background: 
+    radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0, 223, 216, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 20%, rgba(121, 40, 202, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(255, 0, 128, 0.1), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 30%, rgba(249, 203, 40, 0.06), transparent 70%);
+}
+
+html.dark .hero-mesh-gradient {
+  background: 
+    radial-gradient(ellipse 60% 50% at 50% -10%, rgba(0, 223, 216, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 20%, rgba(121, 40, 202, 0.15), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(255, 0, 128, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 30%, rgba(249, 203, 40, 0.05), transparent 70%);
+}
+
+/* Stacked Elevation Shadows (DESIGN.md Levels 1–5) */
+.shadow-stack-1 {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+.shadow-stack-2 {
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 2px 2px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+.shadow-stack-3 {
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.03), 0px 8px 12px -6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-stack-4 {
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.04), 0px 12px 24px -6px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.09);
+}
+
+.shadow-stack-5 {
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 8px 16px -4px rgba(0, 0, 0, 0.06), 0px 24px 36px -8px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .shadow-stack-1 {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+html.dark .shadow-stack-2 {
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+html.dark .shadow-stack-3 {
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Text Gradient Utilities */
+.text-gradient-develop {
+  background: linear-gradient(135deg, #007cf0 0%, #00dfd8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-preview {
+  background: linear-gradient(135deg, #7928ca 0%, #ff0080 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-ship {
+  background: linear-gradient(135deg, #ff4d4d 0%, #f9cb28 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle micro-interaction utility */
+.btn-pill {
+  border-radius: var(--radius-pill);
+  transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.18s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease;
+}
+
+.btn-pill:hover {
+  transform: translateY(-1px);
+}
+
+.btn-pill:active {
+  transform: translateY(0);
+}

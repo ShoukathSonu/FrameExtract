@@ -1,0 +1,25 @@
+{
+  "name": "frameextract",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --port 5173",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "test": "node tests/verify-site.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.4",
+    "fflate": "^0.8.3",
+    "mp4box": "^2.4.1",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "vite": "^8.2.2"
+  },
+  "license": "MIT"
+}

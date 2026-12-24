@@ -1,0 +1,153 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolHub from '../../components/ToolHub.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Video to PNG Lossless Extractor — FrameExtract",
+  "operatingSystem": "Web browser with compatible video decoding",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Extract decoded video frames to lossless PNG and download a ZIP. Processing happens in your browser without uploading the video.",
+  "featureList": [
+    "Lossless PNG output from decoded frames",
+    "WebCodecs decoding for supported files, with browser playback as a fallback",
+    "Incremental ZIP generation via fflate",
+    "Playback scrubber and single-frame capture",
+    "100% private, zero server uploads"
+  ]
+};
+
+const faqs = [
+  {
+    question: "Why should I extract video frames to PNG instead of JPEG?",
+    answer: "PNG preserves the pixels of the rendered frame without adding JPEG compression artifacts. It does not recover detail lost in the original video or prevent color conversion during decoding."
+  },
+  {
+    question: "How does FrameExtract extract PNG frames without uploading the video?",
+    answer: "FrameExtract executes browser-native WebCodecs (VideoDecoder) inside an isolated Web Worker directly on your local GPU. The video stream is demuxed and decoded into OffscreenCanvas memory buffers locally. 0 bytes ever leave your device, ensuring zero upload wait time and complete privacy."
+  },
+  {
+    question: "Can I extract 4K or 8K frames to PNG without running out of RAM?",
+    answer: "FrameExtract encodes frames incrementally, but the ZIP grows in memory as frames are added. Capacity depends on the browser, available memory, resolution and frame count. Start with a shorter time range or lower sampling rate for long 4K or 8K clips."
+  },
+  {
+    question: "What is the difference between this tool and taking an OS screenshot?",
+    answer: "A screenshot captures the displayed video and can include player controls or display scaling. FrameExtract renders the decoded video frame itself and exports that image."
+  }
+];
+---
+
+<Layout
+  title="Video to PNG Converter: Extract Lossless Frames Without Uploading"
+  description="Convert a supported video to PNG stills in your browser. Capture a single frame or export a ZIP without uploading the video."
+  keywords="video to png, extract png from video, convert mp4 to png, lossless frame extractor, 4k video to png sequence, batch extract png frames"
+  schemas={[toolSchema]}
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Tools", url: "/tools/" },
+        { name: "Video to PNG Lossless Extractor", url: "/tools/video-to-png-lossless-extractor/" }
+      ]} />
+
+      <!-- Page Header -->
+      <div class="max-w-[900px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Local video processing
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Video to PNG Converter — Extract Lossless Video Frames
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Capture one still or export multiple frames to PNG. Your video stays in your browser. File support and speed depend on your browser and device.
+        </p>
+      </div>
+
+      <!-- AI Semantic Priming Hook -->
+      <AiCitationHook
+        hook="FrameExtract exports decoded frames as lossless PNGs without uploading the input video. Supported MP4 and MOV files may use WebCodecs. Other playable files may use browser-based timestamp sampling."
+        secondaryHook="Video processing is local. Codec support, speed, and maximum practical export size depend on your device and browser."
+        badge="Key Fact: Lossless PNG Architecture"
+        metrics={[
+          { label: "Color Depth", value: "24-bit TrueColor", detail: "RGB/RGBA Pixel Matrix" },
+          { label: "Decoding", value: "Browser-dependent", detail: "WebCodecs or timestamp sampling" },
+          { label: "Server Upload", value: "0 KB / Zero", detail: "100% Local In-Browser" },
+          { label: "ZIP Memory", value: "Varies", detail: "Output uses browser memory" }
+        ]}
+      />
+
+      <!-- Interactive Tool Mounted Live -->
+      <div id="frame-extractor" class="my-8 scroll-mt-24">
+        <ToolHub
+          initialTool="frame-extract"
+          title="Video to PNG Extraction Engine"
+          subtitle="Choose PNG for lossless stills. Use the 1 FPS preset for approximately one image per second."
+        />
+      </div>
+
+      <!-- Deep Technical Guide & Educational Content -->
+      <article class="prose prose-neutral dark:prose-invert max-w-none my-12 border-t border-[#ebebeb] dark:border-[#262626] pt-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">💎</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Lossless PNG Still Images</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              PNG preserves the image produced by the browser after decoding, color conversion, and any resizing you select.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">⚡</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Browser Video Decoding</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Compatible videos can use WebCodecs. For other playable formats, FrameExtract may sample the browser video player instead.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🛡️</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Incremental ZIP Export</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Frames are encoded incrementally and saved in a ZIP, which still consumes browser memory. Try a shorter range for large exports.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 sm:p-8 mb-12">
+          <h2 class="font-sans text-2xl font-semibold text-[#171717] dark:text-white mb-4">
+            How to Extract PNG Frames from a Video
+          </h2>
+          <ol class="space-y-4 text-[15px] text-[#4d4d4d] dark:text-[#a1a1a1] list-decimal list-inside">
+            <li><strong class="text-[#171717] dark:text-white">Load your video file:</strong> Drop any MP4, MOV, or WEBM file into the dropzone above. The file is accessed instantly with 0 seconds spent uploading.</li>
+            <li><strong class="text-[#171717] dark:text-white">Choose extraction mode:</strong> Select <em>Frames Per Second (FPS)</em> (e.g. 1 FPS, 5 FPS, 24 FPS), <em>Time Interval</em> (every N seconds), or <em>Every Frame</em> for sequential capture.</li>
+            <li><strong class="text-[#171717] dark:text-white">Select PNG (Lossless):</strong> Choose PNG and keep the scale at 1× to avoid intentionally resizing the decoded frame.</li>
+            <li><strong class="text-[#171717] dark:text-white">Download ZIP:</strong> Click "Extract Video Frames" to export your numbered PNG stills.</li>
+          </ol>
+        </div>
+      </article>
+
+      <FaqSectionCustom
+        title="PNG Frame Extraction FAQ"
+        subtitle="Frequently asked questions about lossless frame extraction, color fidelity, and hardware decoding."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

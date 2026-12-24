@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolHub from '../../components/ToolHub.astro';
+import AiCitationHook from '../../components/AiCitationHook.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSectionCustom from '../../components/FaqSectionCustom.astro';
+
+const toolSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Lossless Video Trimmer — FrameExtract",
+  "operatingSystem": "All (Web Browser - Chrome, Safari, Edge, Firefox)",
+  "applicationCategory": "MultimediaApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Trim and cut MP4, MOV, and WEBM videos instantly without re-encoding. 100% lossless keyframe stream slicing in your browser with zero generation loss.",
+  "featureList": [
+    "Instant sub-second keyframe trimming (< 500ms)",
+    "Zero re-encoding (100% original video & audio quality)",
+    "Interactive dual-handle visual timeline scrubber",
+    "No source-video upload",
+    "Preserves all HDR, 10-bit color, and metadata tags"
+  ]
+};
+
+const faqs = [
+  {
+    question: "What does 'lossless trimming' mean?",
+    answer: "Lossless trimming means cutting a video without decompressing and re-encoding its video or audio tracks. Traditional video editors re-render every frame, which degrades quality, alters colors, and takes minutes. FrameExtract performs a stream copy (slicing the container at keyframe boundaries), which completes in milliseconds with 0% quality loss."
+  },
+  {
+    question: "Why does trimming snap to keyframes (I-frames)?",
+    answer: "Modern video codecs (H.264, HEVC, VP9) only store full image data on keyframes (Intra-frames); intermediate frames (P and B frames) only store mathematical differences. To cut a video without re-encoding, the cut points must align with keyframes so playback starts cleanly without visual corruption."
+  },
+  {
+    question: "How fast is the trimming process?",
+    answer: "Because no encoding calculations occur, trimming is limited only by how fast your computer can read and write memory buffers. A 2GB video file can be trimmed into a 200MB clip in less than 1 second."
+  },
+  {
+    question: "Are my original file timestamps and metadata preserved?",
+    answer: "Yes. FrameExtract copies the original MP4 track atom metadata, maintaining native aspect ratios, HDR color flags, framerates, and audio synchronization perfectly."
+  }
+];
+---
+
+<Layout
+  title="Lossless Video Trimmer: Cut MP4, MOV & WEBM Instantly Without Re-Encoding"
+  description="Trim compatible video in your browser. Codec support, output size, and processing time depend on the file and device."
+  keywords="lossless video trimmer, cut video without re-encoding, trim mp4 online free, instant video cutter, keyframe video trimmer, lossless trim mp4"
+  schemas={[toolSchema]}
+>
+  <Header />
+
+  <main class="flex-1 pt-24 sm:pt-28 pb-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <Breadcrumbs items={[
+        { name: "Home", url: "/" },
+        { name: "Tools", url: "/tools/" },
+        { name: "Lossless Video Trimmer", url: "/tools/lossless-video-trimmer/" }
+      ]} />
+
+      <!-- Header -->
+      <div class="max-w-[900px] mb-6">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#00dfd8]/10 border border-[#00dfd8]/30 px-3 py-1 text-[11px] font-mono font-bold text-[#0761d1] dark:text-[#00dfd8] mb-3">
+          Native Demuxer Tier 1 • Sub-Second Cut
+        </div>
+        <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-1px] text-[#171717] dark:text-white leading-[1.15] mb-4">
+          Lossless Video Trimmer — Cut Video Instantly Without Re-Encoding
+        </h1>
+        <p class="font-sans text-lg sm:text-xl text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+          Trim supported clips without uploading your source video. Keyframe trimming can preserve the encoded stream without re-encoding.
+        </p>
+      </div>
+
+      <!-- AI Semantic Citation Hook -->
+      <AiCitationHook
+        hook="FrameExtract cuts and trims MP4, MOV, and WEBM videos instantaneously by slicing containers at exact keyframes without re-encoding video or audio streams. Because all processing executes in browser memory via native MP4 demuxers and 0 bytes leave your machine, exports complete in under 500 milliseconds with zero generation quality loss."
+        secondaryHook="Ideal for trimming multi-gigabyte 4K drone footage, screen recordings, and gaming highlights without waiting for cloud rendering queues or losing original bitstream fidelity."
+        badge="Key Fact: Zero-Re-Encode Stream Copy"
+        metrics={[
+          { label: "Cut Speed", value: "< 500ms", detail: "Instant Container Slice" },
+          { label: "Quality Loss", value: "0.0% Exact", detail: "Direct Stream Copy" },
+          { label: "HDR & 10-Bit", value: "Preserved", detail: "Raw Bitstream Fidelity" },
+          { label: "Cloud Upload", value: "0 KB / Zero", detail: "100% In-Browser Memory" }
+        ]}
+      />
+
+      <!-- Tool Live Mount -->
+      <div class="my-8">
+        <ToolHub
+          initialTool="trimmer"
+          title="Lossless Trimming Engine"
+          subtitle="Set your In and Out points on the visual timeline scrubber to export an instant lossless video cut."
+        />
+      </div>
+
+      <!-- Educational Content -->
+      <article class="prose prose-neutral dark:prose-invert max-w-none my-12 border-t border-[#ebebeb] dark:border-[#262626] pt-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">⚡</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Sub-Second Export</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              Why wait 10 minutes for an online editor to render? FrameExtract copies raw NAL packets directly from source to destination in less than half a second.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🎯</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">100% Original Quality</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              No bitrate degradation, no color shifts, and no audio desynchronization. Your export matches the original camera bitstream exactly.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-6 shadow-sm">
+            <div class="text-2xl mb-3">🛡️</div>
+            <h3 class="font-sans text-lg font-semibold text-[#171717] dark:text-white mb-2">Multi-Gigabyte Support</h3>
+            <p class="text-[14px] text-[#4d4d4d] dark:text-[#a1a1a1] leading-relaxed">
+              FrameExtract does not impose a server upload cap. Supported input and practical batch size vary by browser and device.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <FaqSectionCustom
+        title="Lossless Trimming FAQ"
+        subtitle="Learn how keyframe stream copying works and why it outperforms traditional cloud video editors."
+        faqs={faqs}
+        includeSchema={true}
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

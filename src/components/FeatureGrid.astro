@@ -1,0 +1,83 @@
+---
+---
+
+<section id="features" class="py-12 sm:py-16 md:py-24 border-b border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#0a0a0a] transition-colors duration-200">
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+    
+    <!-- Eyebrow + Section Headline -->
+    <div class="mb-10 sm:mb-14 text-center">
+      <div class="inline-block font-mono text-[11px] sm:text-[12px] uppercase text-[#888888] dark:text-[#737373] tracking-wider mb-2">
+        Architecture &amp; Performance
+      </div>
+      <h2 class="font-sans text-2xl sm:text-3xl md:text-[36px] font-semibold tracking-[-0.8px] sm:tracking-[-1.28px] text-[#171717] dark:text-white mb-2 sm:mb-3">
+        Built for raw client-side velocity.
+      </h2>
+      <p class="font-sans text-[14px] sm:text-[16px] text-[#4d4d4d] dark:text-[#a1a1a1] max-w-[620px] mx-auto">
+        A dual-engine pipeline engineered to eliminate network latency, server compute costs, and browser memory exhaustion.
+      </p>
+    </div>
+
+    <!-- 3-up Card Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+      
+      <!-- Card 1: WebCodecs Native Engine -->
+      <div class="rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-5 sm:p-7 shadow-stack-3 flex flex-col justify-between transition-all hover:border-[#a1a1a1] dark:hover:border-[#404040]">
+        <div>
+          <div class="mb-4 sm:mb-5 inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg bg-[#00dfd8]/10 text-[#0761d1] dark:text-[#00dfd8] font-mono font-bold text-base sm:text-lg">
+            ⚡
+          </div>
+          <h3 class="font-sans text-[17px] sm:text-[19px] font-semibold tracking-[-0.5px] sm:tracking-[-0.6px] text-[#171717] dark:text-white mb-2">
+            Native WebCodecs Pipeline
+          </h3>
+          <p class="font-sans text-[13px] sm:text-[14px] leading-[1.6] text-[#4d4d4d] dark:text-[#a1a1a1]">
+            Direct GPU-accelerated video decoding via <code class="font-mono text-[11px] sm:text-[12px] bg-[#fafafa] dark:bg-[#1f1f1f] border border-[#ebebeb] dark:border-[#262626] px-1 py-0.5 rounded text-[#171717] dark:text-white">VideoDecoder</code> and <code class="font-mono text-[11px] sm:text-[12px] bg-[#fafafa] dark:bg-[#1f1f1f] border border-[#ebebeb] dark:border-[#262626] px-1 py-0.5 rounded text-[#171717] dark:text-white">OffscreenCanvas</code> inside dedicated Web Workers. 0KB WASM download.
+          </p>
+        </div>
+        <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#ebebeb] dark:border-[#262626] flex items-center justify-between text-[11px] sm:text-[12px] font-mono text-[#888888] dark:text-[#737373]">
+          <span>TIER 1</span>
+          <span class="text-[#0761d1] dark:text-[#00dfd8] font-semibold">Native Decode on Supported Files</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Incremental ZIP Export -->
+      <div class="rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-5 sm:p-7 shadow-stack-3 flex flex-col justify-between transition-all hover:border-[#a1a1a1] dark:hover:border-[#404040]">
+        <div>
+          <div class="mb-4 sm:mb-5 inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg bg-[#7928ca]/10 text-[#7928ca] dark:text-[#d8ccf1] font-mono font-bold text-base sm:text-lg">
+            📦
+          </div>
+          <h3 class="font-sans text-[17px] sm:text-[19px] font-semibold tracking-[-0.5px] sm:tracking-[-0.6px] text-[#171717] dark:text-white mb-2">
+            Incremental ZIP Export
+          </h3>
+          <p class="font-sans text-[13px] sm:text-[14px] leading-[1.6] text-[#4d4d4d] dark:text-[#a1a1a1]">
+            Frames are converted directly to compressed blobs, piped sequentially to <code class="font-mono text-[11px] sm:text-[12px] bg-[#fafafa] dark:bg-[#1f1f1f] border border-[#ebebeb] dark:border-[#262626] px-1 py-0.5 rounded text-[#171717] dark:text-white">fflate</code> streams or OPFS, and released with immediate <code class="font-mono text-[11px] sm:text-[12px] bg-[#fafafa] dark:bg-[#1f1f1f] border border-[#ebebeb] dark:border-[#262626] px-1 py-0.5 rounded text-[#171717] dark:text-white">frame.close()</code>.
+          </p>
+        </div>
+        <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#ebebeb] dark:border-[#262626] flex items-center justify-between text-[11px] sm:text-[12px] font-mono text-[#888888] dark:text-[#737373]">
+          <span>MEMORY SAFE</span>
+          <span class="text-[#7928ca] dark:text-[#d8ccf1] font-semibold">Limits Vary by Device</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Lazy-Loaded WASM Engine -->
+      <div class="rounded-xl border border-[#ebebeb] dark:border-[#262626] bg-white dark:bg-[#121212] p-5 sm:p-7 shadow-stack-3 flex flex-col justify-between transition-all hover:border-[#a1a1a1] dark:hover:border-[#404040]">
+        <div>
+          <div class="mb-4 sm:mb-5 inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg bg-[#ff0080]/10 text-[#eb367f] dark:text-[#ff0080] font-mono font-bold text-base sm:text-lg">
+            🔮
+          </div>
+          <h3 class="font-sans text-[17px] sm:text-[19px] font-semibold tracking-[-0.5px] sm:tracking-[-0.6px] text-[#171717] dark:text-white mb-2">
+            On-Demand FFmpeg WASM
+          </h3>
+          <p class="font-sans text-[13px] sm:text-[14px] leading-[1.6] text-[#4d4d4d] dark:text-[#a1a1a1]">
+            Two-pass palette GIF generation and H.264 CRF video compression loaded only on user demand. Heavy modules are never bundled on initial page load.
+          </p>
+        </div>
+        <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#ebebeb] dark:border-[#262626] flex items-center justify-between text-[11px] sm:text-[12px] font-mono text-[#888888] dark:text-[#737373]">
+          <span>TIER 2</span>
+          <span class="text-[#eb367f] dark:text-[#ff0080] font-semibold">Lazy-Loaded Dynamically</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
