@@ -1,8 +1,18 @@
 # FrameExtract
 
-A browser-based toolbox for extracting image sequences, finding missing frames,
-and working with video clips. The tools process media in the browser.
-The original site is [frameextract.com](https://frameextract.com).
+**Save still images from a video without uploading it.** FrameExtract runs in
+your browser, so the video and extracted frames stay on your device.
+
+- **[Extract frames](https://frameextract.com/):** Pick one exact frame, sample
+  one frame per second, or export a sequence as a ZIP of PNGs or JPEGs.
+- **[Find missing frames](https://frameextract.com/tools/missing-frame-checker/):**
+  Drop in a numbered image sequence or ZIP to see which frame numbers are missing.
+  For example, if you have `frame_0001.png`, `frame_0002.png`, and
+  `frame_0004.png`, the checker flags frame **0003**.
+
+Use it to grab a thumbnail, pull reference stills from a clip, or check a
+render before handing it off. The [toolbox](https://frameextract.com/tools/)
+also includes video trimming, audio extraction, GIF conversion, and compression.
 
 ## Run locally
 
